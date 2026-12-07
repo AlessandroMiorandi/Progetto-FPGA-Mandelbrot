@@ -1,18 +1,18 @@
-Fitter Status : Failed - Mon Nov 23 23:24:28 2026
+Fitter Status : Successful - Sat Dec  5 17:28:28 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : Mandelbrot_set_visualizer
-Top-level Entity Name : Top_entity_test
+Top-level Entity Name : mandelbrot_pipeline_2
 Family : MAX 10
 Device : 10M50DAF484C7G
 Timing Models : Final
-Total logic elements : 130,848 / 49,760 ( 263 % )
-    Total combinational functions : 114,000 / 49,760 ( 229 % )
-    Dedicated logic registers : 66,672 / 49,760 ( 134 % )
-Total registers : 66672
-Total pins : 0 / 360 ( 0 % )
-Total virtual pins : 13,251
+Total logic elements : 833 / 49,760 ( 2 % )
+    Total combinational functions : 702 / 49,760 ( 1 % )
+    Dedicated logic registers : 542 / 49,760 ( 1 % )
+Total registers : 542
+Total pins : 91 / 360 ( 25 % )
+Total virtual pins : 18
 Total memory bits : 0 / 1,677,312 ( 0 % )
-Embedded Multiplier 9-bit elements : 288 / 288 ( 100 % )
+Embedded Multiplier 9-bit elements : 8 / 288 ( 3 % )
 Total PLLs : 0 / 4 ( 0 % )
 UFM blocks : 0 / 1 ( 0 % )
 ADC blocks : 0 / 2 ( 0 % )

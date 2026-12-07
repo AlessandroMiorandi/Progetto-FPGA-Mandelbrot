@@ -1,0 +1,57 @@
+m255
+K4
+z2
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/simulation/qsim
+vhard_block
+Z1 2Mandelbrot_set_visualizer.vo
+Z2 !s110 1796332649
+!i10b 1
+!s100 JOaEn5_CQ5;E2?dd`@Y?B0
+Ifc]CV56kFne[kM<6`zbN21
+R0
+Z3 w1796332646
+Z4 8Mandelbrot_set_visualizer.vo
+Z5 FMandelbrot_set_visualizer.vo
+!i122 6
+L0 27399 45
+Z6 VDg1SIo80bB@j0V0VzS_@n1
+Z7 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z8 !s108 1796332648.000000
+!s107 Mandelbrot_set_visualizer.vo|
+Z9 !s90 -work|work|Mandelbrot_set_visualizer.vo|
+!i113 0
+Z10 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z11 tCvgOpt 0 defaultOptions 1085333592
+vmandelbrot_pipeline_2
+R1
+R2
+!i10b 1
+!s100 b4d?Faf1m[M7a49<I>jR63
+I:GPXd:MnTo9H^Fi30NDka3
+R0
+R3
+R4
+R5
+!i122 6
+L0 32 27366
+R6
+R7
+r1
+!s85 0
+31
+R8
+Z12 !s107 Mandelbrot_set_visualizer.vo|
+R9
+!i113 0
+R10
+R11

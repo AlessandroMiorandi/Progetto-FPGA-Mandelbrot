@@ -1,0 +1,25 @@
+# do Mandelbrot_set_visualizer.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Errors: 0, Warnings: 1
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 22:17:28 on Dec 03,2026
+# vlog -work work Mandelbrot_set_visualizer.vo 
+# ** Note: (vlog-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# -- Compiling module mandelbrot_pipeline_2
+# -- Compiling module hard_block
+# 
+# Top level modules:
+# 	mandelbrot_pipeline_2
+# End time: 22:17:29 on Dec 03,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 22:17:29 on Dec 03,2026
+# vlog -work work Waveform.vwf.vt 
+# ** Note: (vlog-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# -- Compiling module mandelbrot_pipeline_2_vlg_vec_tst
+# ** Error: Waveform.vwf.vt(425): (vlog-2730) Undefined variable: 'clk'.
+# ** Error: Waveform.vwf.vt(513): (vlog-2730) Undefined variable: 'reset'.
+# End time: 22:17:29 on Dec 03,2026, Elapsed time: 0:00:00
+# Errors: 2, Warnings: 0
+# ** Error: c:/altera_lite/25.1std/questa_fse/win64/vlog failed.
+# Executing ONERROR command at macro ./Mandelbrot_set_visualizer.do line 4
