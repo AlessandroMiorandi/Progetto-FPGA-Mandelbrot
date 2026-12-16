@@ -1,0 +1,88 @@
+
+`timescale 1ns / 1ps
+
+module tb_sram;
+
+    localparam CLK_PERIOD = 10;
+
+    reg clock;
+    reg reset;
+
+    reg [17:0] addr_w;
+    reg [4:0]  data;
+    reg        req_w;
+
+    reg [14:0] addr_r;
+    reg        req_r;
+
+    wire [39:0] q;
+    wire ack_w;
+    wire ack_r;
+
+
+    sram dut (
+        .clock  (clock),
+        .reset  (reset),
+
+        .addr_w (addr_w),
+        .data   (data),
+        .req_w  (req_w),
+
+        .addr_r (addr_r),
+        .req_r  (req_r),
+
+        .q      (q),
+        .ack_w  (ack_w),
+        .ack_r  (ack_r)
+    );
+
+
+    initial begin
+        clock = 1'b0;
+        forever #(CLK_PERIOD/2) clock = ~clock;
+    end
+
+   initial begin
+        reset = 0;
+        start = 0;
+        c_re = 0;
+        c_im = 0;
+        n_max = 16'd128;
+
+        // Reset asincrono attivo alto
+        #10 reset = 1;
+        #10 reset = 0;
+
+        // Primo punto da elaborare
+        #0;
+        c_re = -36'sd17179869184;
+        c_im = 36'sd0;
+        start = 1;
+
+        #10 start = 0;
+
+		  #30;
+        c_re = -36'sd8589934592;
+        c_im = 36'sd0;
+        start = 1;
+			
+		  #10 start = 0;		  
+				
+        #7900;
+		  c_re = -36'sd0;
+        c_im = 36'sd17179869184;
+        start = 1;
+		  
+		  #10 start = 0;	
+		  
+		  #100;
+		  c_re = 36'sd0;
+        c_im = -36'sd12884901888;
+        start = 1;
+		  
+		  #10 start = 0;	
+		  
+    end
+
+
+endmodule

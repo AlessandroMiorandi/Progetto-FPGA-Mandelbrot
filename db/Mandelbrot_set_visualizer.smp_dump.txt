@@ -1,18 +1,8 @@
 
-State Machine - |mandelbrot_pipeline_2|st_q
-Name st_q.reset4 st_q.reset3 st_q.reset2 st_q.reset1 st_q.S1 st_q.startS34 st_q.startS16 st_q.idleS34 st_q.idleS16 st_q.S6 st_q.S5 st_q.S4 st_q.S3 st_q.S2 st_q.reset0 
-st_q.reset0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
-st_q.S2 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
-st_q.S3 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 
-st_q.S4 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 
-st_q.S5 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 
-st_q.S6 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 
-st_q.idleS16 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 
-st_q.idleS34 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 
-st_q.startS16 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 
-st_q.startS34 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 
-st_q.S1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 
-st_q.reset1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 
-st_q.reset2 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 
-st_q.reset3 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 
-st_q.reset4 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 
+State Machine - |sram|st_q
+Name st_q.W1 st_q.R2 st_q.R1 st_q.W2 st_q.idle 
+st_q.idle 0 0 0 0 0 
+st_q.W2 0 0 0 1 1 
+st_q.R1 0 0 1 0 1 
+st_q.R2 0 1 0 0 1 
+st_q.W1 1 0 0 0 1 
