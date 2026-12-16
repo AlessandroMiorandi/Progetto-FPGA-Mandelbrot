@@ -11,7 +11,7 @@ cModel Technology
 Z0 dC:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/simulation/questa
 vram32k
 2C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v
-!s110 1797438011
+!s110 1797442089
 !i10b 1
 !s100 G64DdPC4SYBB1BJ7DDPnD2
 IOPN0HbA9IoUj1T4BQEC2d3
@@ -26,7 +26,7 @@ Z2 OL;L;2025.2;82
 r1
 !s85 0
 31
-!s108 1797438011.000000
+!s108 1797442089.000000
 !s107 C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v|
 !s90 -reportprogress|300|-work|work|+incdir+C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot|C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v|
 !i113 0
@@ -35,7 +35,7 @@ Z4 !s92 -work work {+incdir+C:/Users/Alessandro/Documents/Verilog progetto Salet
 Z5 tCvgOpt 0 defaultOptions 1085333592
 vsram
 2C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v
-!s110 1797438010
+!s110 1797442088
 !i10b 1
 !s100 lNeZX5^QT`KZBHlA;8c:a3
 I9ePlH]5H[P[WkFOmMjCze2
@@ -50,7 +50,7 @@ R2
 r1
 !s85 0
 31
-!s108 1797438010.000000
+!s108 1797442088.000000
 !s107 C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v|
 !s90 -reportprogress|300|-work|work|+incdir+C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot|C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v|
 !i113 0

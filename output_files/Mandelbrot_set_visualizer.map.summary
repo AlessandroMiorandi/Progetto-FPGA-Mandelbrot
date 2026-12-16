@@ -1,16 +1,16 @@
-Analysis & Synthesis Status : Failed - Wed Dec 16 17:23:32 2026
+Analysis & Synthesis Status : Successful - Wed Dec 16 18:26:57 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : Mandelbrot_set_visualizer
-Top-level Entity Name : tb_sram
+Top-level Entity Name : sram
 Family : MAX 10
-Total logic elements : N/A until Partition Merge
-    Total combinational functions : N/A until Partition Merge
-    Dedicated logic registers : N/A until Partition Merge
-Total registers : N/A until Partition Merge
-Total pins : N/A until Partition Merge
-Total virtual pins : N/A until Partition Merge
-Total memory bits : N/A until Partition Merge
-Embedded Multiplier 9-bit elements : N/A until Partition Merge
-Total PLLs : N/A until Partition Merge
-UFM blocks : N/A until Partition Merge
-ADC blocks : N/A until Partition Merge
+Total logic elements : 198
+    Total combinational functions : 157
+    Dedicated logic registers : 87
+Total registers : 87
+Total pins : 83
+Total virtual pins : 1
+Total memory bits : 1,310,720
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0

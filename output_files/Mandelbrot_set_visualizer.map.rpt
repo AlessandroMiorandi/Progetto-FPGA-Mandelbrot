@@ -1,5 +1,5 @@
 Analysis & Synthesis report for Mandelbrot_set_visualizer
-Wed Dec 16 17:23:32 2026
+Wed Dec 16 18:26:57 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -10,7 +10,29 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
   2. Analysis & Synthesis Summary
   3. Analysis & Synthesis Settings
   4. Parallel Compilation
-  5. Analysis & Synthesis Messages
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis RAM Summary
+  9. Analysis & Synthesis IP Cores Summary
+ 10. State Machine - |sram|st_q
+ 11. Registers Removed During Synthesis
+ 12. General Register Statistics
+ 13. Source assignments for ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+ 14. Source assignments for ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+ 15. Source assignments for ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+ 16. Source assignments for ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+ 17. Source assignments for ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+ 18. Parameter Settings for User Entity Instance: Top-level Entity: |sram
+ 19. Parameter Settings for User Entity Instance: ram32k:ram0|altsyncram:altsyncram_component
+ 20. Parameter Settings for User Entity Instance: ram32k:ram1|altsyncram:altsyncram_component
+ 21. Parameter Settings for User Entity Instance: ram32k:ram2|altsyncram:altsyncram_component
+ 22. Parameter Settings for User Entity Instance: ram32k:ram3|altsyncram:altsyncram_component
+ 23. Parameter Settings for User Entity Instance: ram32k:ram4|altsyncram:altsyncram_component
+ 24. altsyncram Parameter Settings by Entity Instance
+ 25. Post-Synthesis Netlist Statistics for Top Partition
+ 26. Elapsed Time Per Partition
+ 27. Analysis & Synthesis Messages
 
 
 
@@ -37,22 +59,22 @@ on the Quartus Prime software download page.
 +--------------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Analysis & Synthesis Status        ; Failed - Wed Dec 16 17:23:32 2026               ;
+; Analysis & Synthesis Status        ; Successful - Wed Dec 16 18:26:57 2026           ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                      ; Mandelbrot_set_visualizer                       ;
-; Top-level Entity Name              ; tb_sram                                         ;
+; Top-level Entity Name              ; sram                                            ;
 ; Family                             ; MAX 10                                          ;
-; Total logic elements               ; N/A until Partition Merge                       ;
-;     Total combinational functions  ; N/A until Partition Merge                       ;
-;     Dedicated logic registers      ; N/A until Partition Merge                       ;
-; Total registers                    ; N/A until Partition Merge                       ;
-; Total pins                         ; N/A until Partition Merge                       ;
-; Total virtual pins                 ; N/A until Partition Merge                       ;
-; Total memory bits                  ; N/A until Partition Merge                       ;
-; Embedded Multiplier 9-bit elements ; N/A until Partition Merge                       ;
-; Total PLLs                         ; N/A until Partition Merge                       ;
-; UFM blocks                         ; N/A until Partition Merge                       ;
-; ADC blocks                         ; N/A until Partition Merge                       ;
+; Total logic elements               ; 198                                             ;
+;     Total combinational functions  ; 157                                             ;
+;     Dedicated logic registers      ; 87                                              ;
+; Total registers                    ; 87                                              ;
+; Total pins                         ; 83                                              ;
+; Total virtual pins                 ; 1                                               ;
+; Total memory bits                  ; 1,310,720                                       ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
+; UFM blocks                         ; 0                                               ;
+; ADC blocks                         ; 0                                               ;
 +------------------------------------+-------------------------------------------------+
 
 
@@ -62,7 +84,7 @@ on the Quartus Prime software download page.
 ; Option                                                           ; Setting            ; Default Value             ;
 +------------------------------------------------------------------+--------------------+---------------------------+
 ; Device                                                           ; 10M50DAF484C7G     ;                           ;
-; Top-level entity name                                            ; tb_sram            ; Mandelbrot_set_visualizer ;
+; Top-level entity name                                            ; sram               ; Mandelbrot_set_visualizer ;
 ; Family name                                                      ; MAX 10             ; Cyclone V                 ;
 ; Auto Resource Sharing                                            ; On                 ; Off                       ;
 ; Use smart compilation                                            ; Off                ; Off                       ;
@@ -151,11 +173,642 @@ on the Quartus Prime software download page.
 ; Maximum allowed            ; 2           ;
 ;                            ;             ;
 ; Average used               ; 1.00        ;
-; Maximum used               ; 1           ;
+; Maximum used               ; 2           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
 +----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                               ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                           ; Library ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------+---------+
+; sram.v                           ; yes             ; User Verilog HDL File        ; C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v                 ;         ;
+; ram32k.v                         ; yes             ; User Wizard-Generated File   ; C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v               ;         ;
+; altsyncram.tdf                   ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf                                  ;         ;
+; stratix_ram_block.inc            ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/stratix_ram_block.inc                           ;         ;
+; lpm_mux.inc                      ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/lpm_mux.inc                                     ;         ;
+; lpm_decode.inc                   ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/lpm_decode.inc                                  ;         ;
+; aglobal251.inc                   ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/aglobal251.inc                                  ;         ;
+; a_rdenreg.inc                    ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/a_rdenreg.inc                                   ;         ;
+; altrom.inc                       ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altrom.inc                                      ;         ;
+; altram.inc                       ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altram.inc                                      ;         ;
+; altdpram.inc                     ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altdpram.inc                                    ;         ;
+; db/altsyncram_rpf1.tdf           ; yes             ; Auto-Generated Megafunction  ; C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/db/altsyncram_rpf1.tdf ;         ;
+; db/decode_c7a.tdf                ; yes             ; Auto-Generated Megafunction  ; C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/db/decode_c7a.tdf      ;         ;
+; db/mux_s1b.tdf                   ; yes             ; Auto-Generated Megafunction  ; C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/db/mux_s1b.tdf         ;         ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Estimated Total logic elements              ; 198         ;
+;                                             ;             ;
+; Total combinational functions               ; 157         ;
+; Logic element usage by number of LUT inputs ;             ;
+;     -- 4 input functions                    ; 97          ;
+;     -- 3 input functions                    ; 57          ;
+;     -- <=2 input functions                  ; 3           ;
+;                                             ;             ;
+; Logic elements by mode                      ;             ;
+;     -- normal mode                          ; 157         ;
+;     -- arithmetic mode                      ; 0           ;
+;                                             ;             ;
+; Total registers                             ; 87          ;
+;     -- Dedicated logic registers            ; 87          ;
+;     -- I/O registers                        ; 0           ;
+;                                             ;             ;
+; Virtual pins                                ; 1           ;
+; I/O pins                                    ; 83          ;
+; Total memory bits                           ; 1310720     ;
+;                                             ;             ;
+; Embedded Multiplier 9-bit elements          ; 0           ;
+;                                             ;             ;
+; Maximum fan-out node                        ; clock~input ;
+; Maximum fan-out                             ; 247         ;
+; Total fan-out                               ; 4052        ;
+; Average fan-out                             ; 7.10        ;
++---------------------------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                       ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------------------------------------------------------+-----------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                                                     ; Entity Name     ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------------------------------------------------------+-----------------+--------------+
+; |sram                                     ; 157 (68)            ; 87 (83)                   ; 1310720     ; 0          ; 0            ; 0       ; 0         ; 83   ; 1            ; 0          ; |sram                                                                                                   ; sram            ; work         ;
+;    |ram32k:ram0|                          ; 25 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram0                                                                                       ; ram32k          ; work         ;
+;       |altsyncram:altsyncram_component|   ; 25 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram0|altsyncram:altsyncram_component                                                       ; altsyncram      ; work         ;
+;          |altsyncram_rpf1:auto_generated| ; 25 (1)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated                        ; altsyncram_rpf1 ; work         ;
+;             |decode_c7a:decode3|          ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3     ; decode_c7a      ; work         ;
+;             |decode_c7a:rden_decode|      ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode ; decode_c7a      ; work         ;
+;             |mux_s1b:mux2|                ; 16 (16)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2           ; mux_s1b         ; work         ;
+;    |ram32k:ram1|                          ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram1                                                                                       ; ram32k          ; work         ;
+;       |altsyncram:altsyncram_component|   ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram1|altsyncram:altsyncram_component                                                       ; altsyncram      ; work         ;
+;          |altsyncram_rpf1:auto_generated| ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated                        ; altsyncram_rpf1 ; work         ;
+;             |mux_s1b:mux2|                ; 16 (16)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2           ; mux_s1b         ; work         ;
+;    |ram32k:ram2|                          ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram2                                                                                       ; ram32k          ; work         ;
+;       |altsyncram:altsyncram_component|   ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram2|altsyncram:altsyncram_component                                                       ; altsyncram      ; work         ;
+;          |altsyncram_rpf1:auto_generated| ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated                        ; altsyncram_rpf1 ; work         ;
+;             |mux_s1b:mux2|                ; 16 (16)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2           ; mux_s1b         ; work         ;
+;    |ram32k:ram3|                          ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram3                                                                                       ; ram32k          ; work         ;
+;       |altsyncram:altsyncram_component|   ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram3|altsyncram:altsyncram_component                                                       ; altsyncram      ; work         ;
+;          |altsyncram_rpf1:auto_generated| ; 16 (0)              ; 0 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated                        ; altsyncram_rpf1 ; work         ;
+;             |mux_s1b:mux2|                ; 16 (16)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2           ; mux_s1b         ; work         ;
+;    |ram32k:ram4|                          ; 16 (0)              ; 4 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram4                                                                                       ; ram32k          ; work         ;
+;       |altsyncram:altsyncram_component|   ; 16 (0)              ; 4 (0)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram4|altsyncram:altsyncram_component                                                       ; altsyncram      ; work         ;
+;          |altsyncram_rpf1:auto_generated| ; 16 (0)              ; 4 (4)                     ; 262144      ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated                        ; altsyncram_rpf1 ; work         ;
+;             |mux_s1b:mux2|                ; 16 (16)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |sram|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2           ; mux_s1b         ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------------------------------------------------------+-----------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis RAM Summary                                                                                                                                                       ;
++---------------------------------------------------------------------------------------+------+-------------+--------------+--------------+--------------+--------------+--------+------+
+; Name                                                                                  ; Type ; Mode        ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Size   ; MIF  ;
++---------------------------------------------------------------------------------------+------+-------------+--------------+--------------+--------------+--------------+--------+------+
+; ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|ALTSYNCRAM ; AUTO ; Single Port ; 32768        ; 8            ; --           ; --           ; 262144 ; None ;
+; ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|ALTSYNCRAM ; AUTO ; Single Port ; 32768        ; 8            ; --           ; --           ; 262144 ; None ;
+; ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|ALTSYNCRAM ; AUTO ; Single Port ; 32768        ; 8            ; --           ; --           ; 262144 ; None ;
+; ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|ALTSYNCRAM ; AUTO ; Single Port ; 32768        ; 8            ; --           ; --           ; 262144 ; None ;
+; ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|ALTSYNCRAM ; AUTO ; Single Port ; 32768        ; 8            ; --           ; --           ; 262144 ; None ;
++---------------------------------------------------------------------------------------+------+-------------+--------------+--------------+--------------+--------------+--------+------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis IP Cores Summary                                                               ;
++--------+--------------+---------+--------------+--------------+-------------------+-----------------+
+; Vendor ; IP Core Name ; Version ; Release Date ; License Type ; Entity Instance   ; IP Include File ;
++--------+--------------+---------+--------------+--------------+-------------------+-----------------+
+; Altera ; RAM: 1-PORT  ; 25.1    ; N/A          ; N/A          ; |sram|ram32k:ram0 ; ram32k.v        ;
+; Altera ; RAM: 1-PORT  ; 25.1    ; N/A          ; N/A          ; |sram|ram32k:ram1 ; ram32k.v        ;
+; Altera ; RAM: 1-PORT  ; 25.1    ; N/A          ; N/A          ; |sram|ram32k:ram2 ; ram32k.v        ;
+; Altera ; RAM: 1-PORT  ; 25.1    ; N/A          ; N/A          ; |sram|ram32k:ram3 ; ram32k.v        ;
+; Altera ; RAM: 1-PORT  ; 25.1    ; N/A          ; N/A          ; |sram|ram32k:ram4 ; ram32k.v        ;
++--------+--------------+---------+--------------+--------------+-------------------+-----------------+
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------+
+; State Machine - |sram|st_q                                    ;
++-----------+---------+---------+---------+---------+-----------+
+; Name      ; st_q.W1 ; st_q.R2 ; st_q.R1 ; st_q.W2 ; st_q.idle ;
++-----------+---------+---------+---------+---------+-----------+
+; st_q.idle ; 0       ; 0       ; 0       ; 0       ; 0         ;
+; st_q.W2   ; 0       ; 0       ; 0       ; 1       ; 1         ;
+; st_q.R1   ; 0       ; 0       ; 1       ; 0       ; 1         ;
+; st_q.R2   ; 0       ; 1       ; 0       ; 0       ; 1         ;
+; st_q.W1   ; 1       ; 0       ; 0       ; 0       ; 1         ;
++-----------+---------+---------+---------+---------+-----------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                                                                    ;
++---------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+
+; Register name                                                                               ; Reason for Removal                                                                                      ;
++---------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+
+; ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[1] ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[1] ;
+; ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[1] ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[1] ;
+; ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[1] ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[1] ;
+; ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[1] ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[1] ;
+; ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[0] ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[0] ;
+; ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[0] ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[0] ;
+; ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[0] ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[0] ;
+; ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[0] ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|address_reg_a[0] ;
+; ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|rden_a_store     ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|rden_a_store     ;
+; ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|rden_a_store     ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|rden_a_store     ;
+; ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|rden_a_store     ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|rden_a_store     ;
+; ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|rden_a_store     ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|rden_a_store     ;
+; ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|wren_a_store     ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|wren_a_store     ;
+; ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|wren_a_store     ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|wren_a_store     ;
+; ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|wren_a_store     ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|wren_a_store     ;
+; ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|wren_a_store     ; Merged with ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|wren_a_store     ;
+; st_q~4                                                                                      ; Lost fanout                                                                                             ;
+; st_q~5                                                                                      ; Lost fanout                                                                                             ;
+; Total Number of Removed Registers = 18                                                      ;                                                                                                         ;
++---------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 87    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 83    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 65    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Source assignments for ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------------+
+; Assignment                      ; Value              ; From ; To                                  ;
++---------------------------------+--------------------+------+-------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                   ;
++---------------------------------+--------------------+------+-------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Source assignments for ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------------+
+; Assignment                      ; Value              ; From ; To                                  ;
++---------------------------------+--------------------+------+-------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                   ;
++---------------------------------+--------------------+------+-------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Source assignments for ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------------+
+; Assignment                      ; Value              ; From ; To                                  ;
++---------------------------------+--------------------+------+-------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                   ;
++---------------------------------+--------------------+------+-------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Source assignments for ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------------+
+; Assignment                      ; Value              ; From ; To                                  ;
++---------------------------------+--------------------+------+-------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                   ;
++---------------------------------+--------------------+------+-------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Source assignments for ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated ;
++---------------------------------+--------------------+------+-------------------------------------+
+; Assignment                      ; Value              ; From ; To                                  ;
++---------------------------------+--------------------+------+-------------------------------------+
+; OPTIMIZE_POWER_DURING_SYNTHESIS ; NORMAL_COMPILATION ; -    ; -                                   ;
++---------------------------------+--------------------+------+-------------------------------------+
+
+
++----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |sram ;
++----------------+-------+---------------------------------------------+
+; Parameter Name ; Value ; Type                                        ;
++----------------+-------+---------------------------------------------+
+; W1             ; 000   ; Unsigned Binary                             ;
+; W2             ; 001   ; Unsigned Binary                             ;
+; R1             ; 010   ; Unsigned Binary                             ;
+; R2             ; 011   ; Unsigned Binary                             ;
+; idle           ; 100   ; Unsigned Binary                             ;
++----------------+-------+---------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: ram32k:ram0|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+------------------------------+
+; Parameter Name                     ; Value                ; Type                         ;
++------------------------------------+----------------------+------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                      ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                   ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                 ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                 ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE               ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                      ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                      ;
+; WIDTH_A                            ; 8                    ; Signed Integer               ;
+; WIDTHAD_A                          ; 15                   ; Signed Integer               ;
+; NUMWORDS_A                         ; 32768                ; Signed Integer               ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                      ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_A                     ; CLEAR0               ; Untyped                      ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                      ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                      ;
+; WIDTH_B                            ; 1                    ; Untyped                      ;
+; WIDTHAD_B                          ; 1                    ; Untyped                      ;
+; NUMWORDS_B                         ; 1                    ; Untyped                      ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                      ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                      ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                      ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                      ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                      ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                      ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                      ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer               ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                      ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                      ;
+; BYTE_SIZE                          ; 8                    ; Untyped                      ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_A      ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                      ;
+; INIT_FILE                          ; UNUSED               ; Untyped                      ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                      ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                      ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                      ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                      ;
+; DEVICE_FAMILY                      ; MAX 10               ; Untyped                      ;
+; CBXI_PARAMETER                     ; altsyncram_rpf1      ; Untyped                      ;
++------------------------------------+----------------------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: ram32k:ram1|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+------------------------------+
+; Parameter Name                     ; Value                ; Type                         ;
++------------------------------------+----------------------+------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                      ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                   ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                 ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                 ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE               ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                      ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                      ;
+; WIDTH_A                            ; 8                    ; Signed Integer               ;
+; WIDTHAD_A                          ; 15                   ; Signed Integer               ;
+; NUMWORDS_A                         ; 32768                ; Signed Integer               ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                      ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_A                     ; CLEAR0               ; Untyped                      ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                      ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                      ;
+; WIDTH_B                            ; 1                    ; Untyped                      ;
+; WIDTHAD_B                          ; 1                    ; Untyped                      ;
+; NUMWORDS_B                         ; 1                    ; Untyped                      ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                      ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                      ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                      ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                      ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                      ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                      ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                      ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer               ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                      ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                      ;
+; BYTE_SIZE                          ; 8                    ; Untyped                      ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_A      ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                      ;
+; INIT_FILE                          ; UNUSED               ; Untyped                      ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                      ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                      ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                      ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                      ;
+; DEVICE_FAMILY                      ; MAX 10               ; Untyped                      ;
+; CBXI_PARAMETER                     ; altsyncram_rpf1      ; Untyped                      ;
++------------------------------------+----------------------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: ram32k:ram2|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+------------------------------+
+; Parameter Name                     ; Value                ; Type                         ;
++------------------------------------+----------------------+------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                      ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                   ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                 ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                 ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE               ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                      ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                      ;
+; WIDTH_A                            ; 8                    ; Signed Integer               ;
+; WIDTHAD_A                          ; 15                   ; Signed Integer               ;
+; NUMWORDS_A                         ; 32768                ; Signed Integer               ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                      ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_A                     ; CLEAR0               ; Untyped                      ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                      ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                      ;
+; WIDTH_B                            ; 1                    ; Untyped                      ;
+; WIDTHAD_B                          ; 1                    ; Untyped                      ;
+; NUMWORDS_B                         ; 1                    ; Untyped                      ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                      ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                      ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                      ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                      ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                      ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                      ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                      ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer               ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                      ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                      ;
+; BYTE_SIZE                          ; 8                    ; Untyped                      ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_A      ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                      ;
+; INIT_FILE                          ; UNUSED               ; Untyped                      ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                      ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                      ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                      ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                      ;
+; DEVICE_FAMILY                      ; MAX 10               ; Untyped                      ;
+; CBXI_PARAMETER                     ; altsyncram_rpf1      ; Untyped                      ;
++------------------------------------+----------------------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: ram32k:ram3|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+------------------------------+
+; Parameter Name                     ; Value                ; Type                         ;
++------------------------------------+----------------------+------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                      ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                   ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                 ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                 ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE               ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                      ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                      ;
+; WIDTH_A                            ; 8                    ; Signed Integer               ;
+; WIDTHAD_A                          ; 15                   ; Signed Integer               ;
+; NUMWORDS_A                         ; 32768                ; Signed Integer               ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                      ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_A                     ; CLEAR0               ; Untyped                      ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                      ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                      ;
+; WIDTH_B                            ; 1                    ; Untyped                      ;
+; WIDTHAD_B                          ; 1                    ; Untyped                      ;
+; NUMWORDS_B                         ; 1                    ; Untyped                      ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                      ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                      ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                      ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                      ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                      ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                      ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                      ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer               ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                      ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                      ;
+; BYTE_SIZE                          ; 8                    ; Untyped                      ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_A      ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                      ;
+; INIT_FILE                          ; UNUSED               ; Untyped                      ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                      ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                      ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                      ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                      ;
+; DEVICE_FAMILY                      ; MAX 10               ; Untyped                      ;
+; CBXI_PARAMETER                     ; altsyncram_rpf1      ; Untyped                      ;
++------------------------------------+----------------------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: ram32k:ram4|altsyncram:altsyncram_component ;
++------------------------------------+----------------------+------------------------------+
+; Parameter Name                     ; Value                ; Type                         ;
++------------------------------------+----------------------+------------------------------+
+; BYTE_SIZE_BLOCK                    ; 8                    ; Untyped                      ;
+; AUTO_CARRY_CHAINS                  ; ON                   ; AUTO_CARRY                   ;
+; IGNORE_CARRY_BUFFERS               ; OFF                  ; IGNORE_CARRY                 ;
+; AUTO_CASCADE_CHAINS                ; ON                   ; AUTO_CASCADE                 ;
+; IGNORE_CASCADE_BUFFERS             ; OFF                  ; IGNORE_CASCADE               ;
+; WIDTH_BYTEENA                      ; 1                    ; Untyped                      ;
+; OPERATION_MODE                     ; SINGLE_PORT          ; Untyped                      ;
+; WIDTH_A                            ; 8                    ; Signed Integer               ;
+; WIDTHAD_A                          ; 15                   ; Signed Integer               ;
+; NUMWORDS_A                         ; 32768                ; Signed Integer               ;
+; OUTDATA_REG_A                      ; UNREGISTERED         ; Untyped                      ;
+; ADDRESS_ACLR_A                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_A                     ; CLEAR0               ; Untyped                      ;
+; WRCONTROL_ACLR_A                   ; NONE                 ; Untyped                      ;
+; INDATA_ACLR_A                      ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_A                     ; NONE                 ; Untyped                      ;
+; WIDTH_B                            ; 1                    ; Untyped                      ;
+; WIDTHAD_B                          ; 1                    ; Untyped                      ;
+; NUMWORDS_B                         ; 1                    ; Untyped                      ;
+; INDATA_REG_B                       ; CLOCK1               ; Untyped                      ;
+; WRCONTROL_WRADDRESS_REG_B          ; CLOCK1               ; Untyped                      ;
+; RDCONTROL_REG_B                    ; CLOCK1               ; Untyped                      ;
+; ADDRESS_REG_B                      ; CLOCK1               ; Untyped                      ;
+; OUTDATA_REG_B                      ; UNREGISTERED         ; Untyped                      ;
+; BYTEENA_REG_B                      ; CLOCK1               ; Untyped                      ;
+; INDATA_ACLR_B                      ; NONE                 ; Untyped                      ;
+; WRCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; ADDRESS_ACLR_B                     ; NONE                 ; Untyped                      ;
+; OUTDATA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; RDCONTROL_ACLR_B                   ; NONE                 ; Untyped                      ;
+; BYTEENA_ACLR_B                     ; NONE                 ; Untyped                      ;
+; WIDTH_BYTEENA_A                    ; 1                    ; Signed Integer               ;
+; WIDTH_BYTEENA_B                    ; 1                    ; Untyped                      ;
+; RAM_BLOCK_TYPE                     ; AUTO                 ; Untyped                      ;
+; BYTE_SIZE                          ; 8                    ; Untyped                      ;
+; READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_A      ; DONT_CARE            ; Untyped                      ;
+; READ_DURING_WRITE_MODE_PORT_B      ; NEW_DATA_NO_NBE_READ ; Untyped                      ;
+; INIT_FILE                          ; UNUSED               ; Untyped                      ;
+; INIT_FILE_LAYOUT                   ; PORT_A               ; Untyped                      ;
+; MAXIMUM_DEPTH                      ; 0                    ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_A               ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_INPUT_B               ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_A              ; BYPASS               ; Untyped                      ;
+; CLOCK_ENABLE_OUTPUT_B              ; NORMAL               ; Untyped                      ;
+; CLOCK_ENABLE_CORE_A                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; CLOCK_ENABLE_CORE_B                ; USE_INPUT_CLKEN      ; Untyped                      ;
+; ENABLE_ECC                         ; FALSE                ; Untyped                      ;
+; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                ; Untyped                      ;
+; WIDTH_ECCSTATUS                    ; 3                    ; Untyped                      ;
+; DEVICE_FAMILY                      ; MAX 10               ; Untyped                      ;
+; CBXI_PARAMETER                     ; altsyncram_rpf1      ; Untyped                      ;
++------------------------------------+----------------------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------+
+; altsyncram Parameter Settings by Entity Instance                                        ;
++-------------------------------------------+---------------------------------------------+
+; Name                                      ; Value                                       ;
++-------------------------------------------+---------------------------------------------+
+; Number of entity instances                ; 5                                           ;
+; Entity Instance                           ; ram32k:ram0|altsyncram:altsyncram_component ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                 ;
+;     -- WIDTH_A                            ; 8                                           ;
+;     -- NUMWORDS_A                         ; 32768                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                ;
+;     -- WIDTH_B                            ; 1                                           ;
+;     -- NUMWORDS_B                         ; 1                                           ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                      ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                        ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                   ;
+; Entity Instance                           ; ram32k:ram1|altsyncram:altsyncram_component ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                 ;
+;     -- WIDTH_A                            ; 8                                           ;
+;     -- NUMWORDS_A                         ; 32768                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                ;
+;     -- WIDTH_B                            ; 1                                           ;
+;     -- NUMWORDS_B                         ; 1                                           ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                      ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                        ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                   ;
+; Entity Instance                           ; ram32k:ram2|altsyncram:altsyncram_component ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                 ;
+;     -- WIDTH_A                            ; 8                                           ;
+;     -- NUMWORDS_A                         ; 32768                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                ;
+;     -- WIDTH_B                            ; 1                                           ;
+;     -- NUMWORDS_B                         ; 1                                           ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                      ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                        ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                   ;
+; Entity Instance                           ; ram32k:ram3|altsyncram:altsyncram_component ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                 ;
+;     -- WIDTH_A                            ; 8                                           ;
+;     -- NUMWORDS_A                         ; 32768                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                ;
+;     -- WIDTH_B                            ; 1                                           ;
+;     -- NUMWORDS_B                         ; 1                                           ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                      ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                        ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                   ;
+; Entity Instance                           ; ram32k:ram4|altsyncram:altsyncram_component ;
+;     -- OPERATION_MODE                     ; SINGLE_PORT                                 ;
+;     -- WIDTH_A                            ; 8                                           ;
+;     -- NUMWORDS_A                         ; 32768                                       ;
+;     -- OUTDATA_REG_A                      ; UNREGISTERED                                ;
+;     -- WIDTH_B                            ; 1                                           ;
+;     -- NUMWORDS_B                         ; 1                                           ;
+;     -- ADDRESS_REG_B                      ; CLOCK1                                      ;
+;     -- OUTDATA_REG_B                      ; UNREGISTERED                                ;
+;     -- RAM_BLOCK_TYPE                     ; AUTO                                        ;
+;     -- READ_DURING_WRITE_MODE_MIXED_PORTS ; DONT_CARE                                   ;
++-------------------------------------------+---------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 84                          ;
+; cycloneiii_ff         ; 87                          ;
+;     CLR               ; 20                          ;
+;     ENA               ; 2                           ;
+;     ENA CLR           ; 63                          ;
+;     plain             ; 2                           ;
+; cycloneiii_lcell_comb ; 157                         ;
+;     normal            ; 157                         ;
+;         2 data inputs ; 3                           ;
+;         3 data inputs ; 57                          ;
+;         4 data inputs ; 97                          ;
+; cycloneiii_ram_block  ; 160                         ;
+;                       ;                             ;
+; Max LUT depth         ; 3.00                        ;
+; Average LUT depth     ; 2.00                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
 
 
 +-------------------------------+
@@ -164,11 +817,13 @@ on the Quartus Prime software download page.
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Wed Dec 16 17:23:21 2026
+    Info: Processing started: Wed Dec 16 18:26:44 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Mandelbrot_set_visualizer -c Mandelbrot_set_visualizer
 Info (16303): Aggressive Area optimization mode selected -- logic area will be prioritized at the potential cost of reduced timing performance
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 2 of the 2 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file tb_sram.v
+    Info (12023): Found entity 1: tb_sram File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/tb_sram.v Line: 4
 Info (12021): Found 1 design units, including 1 entities, in source file top_entity_test.v
     Info (12023): Found entity 1: Top_entity_test File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/Top_entity_test.v Line: 4
 Info (12021): Found 1 design units, including 1 entities, in source file multiplier18.v
@@ -181,15 +836,203 @@ Info (12021): Found 1 design units, including 1 entities, in source file sram.v
     Info (12023): Found entity 1: sram File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v Line: 13
 Info (12021): Found 1 design units, including 1 entities, in source file ram32k.v
     Info (12023): Found entity 1: ram32k File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v Line: 40
-Info (12021): Found 1 design units, including 1 entities, in source file tb_sram.v
-    Info (12023): Found entity 1: tb_sram File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/tb_sram.v Line: 4
-Info (12127): Elaborating entity "tb_sram" for the top level hierarchy
-Error (10119): Verilog HDL Loop Statement error at tb_sram.v(42): loop with non-constant loop condition must terminate within 250 iterations File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/tb_sram.v Line: 42
-Error (12153): Can't elaborate top-level user hierarchy
-Error: Quartus Prime Analysis & Synthesis was unsuccessful. 2 errors, 1 warning
-    Error: Peak virtual memory: 4727 megabytes
-    Error: Processing ended: Wed Dec 16 17:23:32 2026
-    Error: Elapsed time: 00:00:11
-    Error: Total CPU time (on all processors): 00:00:25
+Info (12127): Elaborating entity "sram" for the top level hierarchy
+Warning (10270): Verilog HDL Case Statement warning at sram.v(201): incomplete case statement has no default case item File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v Line: 201
+Info (10264): Verilog HDL Case Statement information at sram.v(201): all case item expressions in this case statement are onehot File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v Line: 201
+Info (12128): Elaborating entity "ram32k" for hierarchy "ram32k:ram0" File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v Line: 87
+Info (12128): Elaborating entity "altsyncram" for hierarchy "ram32k:ram0|altsyncram:altsyncram_component" File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v Line: 92
+Info (12130): Elaborated megafunction instantiation "ram32k:ram0|altsyncram:altsyncram_component" File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v Line: 92
+Info (12133): Instantiated megafunction "ram32k:ram0|altsyncram:altsyncram_component" with the following parameter: File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v Line: 92
+    Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
+    Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
+    Info (12134): Parameter "intended_device_family" = "MAX 10"
+    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=NO"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+    Info (12134): Parameter "numwords_a" = "32768"
+    Info (12134): Parameter "operation_mode" = "SINGLE_PORT"
+    Info (12134): Parameter "outdata_aclr_a" = "CLEAR0"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "power_up_uninitialized" = "FALSE"
+    Info (12134): Parameter "read_during_write_mode_port_a" = "DONT_CARE"
+    Info (12134): Parameter "widthad_a" = "15"
+    Info (12134): Parameter "width_a" = "8"
+    Info (12134): Parameter "width_byteena_a" = "1"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_rpf1.tdf
+    Info (12023): Found entity 1: altsyncram_rpf1 File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/db/altsyncram_rpf1.tdf Line: 32
+Info (12128): Elaborating entity "altsyncram_rpf1" for hierarchy "ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Info (12021): Found 1 design units, including 1 entities, in source file db/decode_c7a.tdf
+    Info (12023): Found entity 1: decode_c7a File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/db/decode_c7a.tdf Line: 23
+Info (12128): Elaborating entity "decode_c7a" for hierarchy "ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3" File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/db/altsyncram_rpf1.tdf Line: 46
+Info (12021): Found 1 design units, including 1 entities, in source file db/mux_s1b.tdf
+    Info (12023): Found entity 1: mux_s1b File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/db/mux_s1b.tdf Line: 23
+Info (12128): Elaborating entity "mux_s1b" for hierarchy "ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2" File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/db/altsyncram_rpf1.tdf Line: 48
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 2 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (15717): Design contains 1 virtual pins; timing numbers associated with paths containing virtual pins are estimates
+    Info (15718): Pin "reset" is virtual input pin File: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v Line: 15
+Warning (15752): Ignored 151 Virtual Pin logic option assignments
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[113].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[29].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[65].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[21].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "done_bus".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[91].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[128].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[49].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "n_bus".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[78].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[118].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[45].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[117].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[98].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[68].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[100].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[70].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[31].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[89].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[126].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[26].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[88].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[6].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[58].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[106].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[18].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[107].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[59].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[76].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[0].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[4].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[47].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[96].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[119].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[42].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[109].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[97].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[22].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[62].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[24].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[124].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[25].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[104].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[123].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[82].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[54].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[19].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[5].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[105].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[38].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[125].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[56].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[40].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[11].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[112].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[7].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[41].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[14].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[111].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[74].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[12].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[35].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[81].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[2].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[37].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[83].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[20].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[66].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[63].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "n_max".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[51].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[122].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[53].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[130].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[102].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[71].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[90].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[73].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[28].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[92].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[134].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[60].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[108].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[129].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[1].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[77].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[127].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "start_bus".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[79].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[44].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[99].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[114].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[50].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[131].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[69].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[3].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[30].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[137].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[84].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[16].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[136].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "c_im_bus".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[8].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[135].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[67].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[121].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[86].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[120].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[9].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[46].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[139].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[10].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[48].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[116].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[94].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[13].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[115].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[95].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[43].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[23].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[85].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[138].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[64].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "clk".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[133].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[132].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[103].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[55].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[39].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[57].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[140].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[34].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[75].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[93].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "c_re_bus".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[36].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[143].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[15].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[110].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[61].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[87].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[101].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[80].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[17].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[52].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[32].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[142].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[33].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[141].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[72].m_p_inst".
+    Warning (15751): Ignored Virtual Pin assignment to "mandelbrot_pipeline:GEN_MANDELBROT[27].m_p_inst".
+Info (21057): Implemented 485 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 41 input pins
+    Info (21059): Implemented 42 output pins
+    Info (21061): Implemented 242 logic cells
+    Info (21064): Implemented 160 RAM segments
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 154 warnings
+    Info: Peak virtual memory: 4779 megabytes
+    Info: Processing ended: Wed Dec 16 18:26:57 2026
+    Info: Elapsed time: 00:00:13
+    Info: Total CPU time (on all processors): 00:00:26
 
 

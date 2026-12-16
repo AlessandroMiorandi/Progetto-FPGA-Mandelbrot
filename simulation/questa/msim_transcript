@@ -13,28 +13,40 @@
 # // of the Customer's facilities without the express written permission of SISW,
 # // and may not be used in any way not expressly authorized by SISW.
 # //
-# do Mandelbrot_set_visualizer_run_msim_gate_verilog.do
-# if {[file exists gate_work]} {
-# 	vdel -lib gate_work -all
+# do Mandelbrot_set_visualizer_run_msim_rtl_verilog.do
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
 # }
-# vlib gate_work
-# vmap work gate_work
+# vlib rtl_work
+# vmap work rtl_work
 # Questa Altera Starter FPGA Edition-64 vmap 2025.2 Lib Mapping Utility 2025.05 May 31 2025
-# vmap work gate_work 
+# vmap work rtl_work 
 # ** Note: (vmap-220) 'c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
 # Copying c:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini to modelsim.ini
 # Modifying modelsim.ini
 # 
-# vlog  -work work +incdir+. {Mandelbrot_set_visualizer.vo}
+# vlog  -work work +incdir+C:/Users/Alessandro/Documents/Verilog\ progetto\ Saletti/Progetto-FPGA-Mandelbrot {C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v}
 # Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
-# Start time: 17:21:14 on Dec 16,2026
-# vlog -reportprogress 300 -work work "+incdir+." Mandelbrot_set_visualizer.vo 
+# Start time: 18:28:08 on Dec 16,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot" C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/sram.v 
 # ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
 # -- Compiling module sram
-# -- Compiling module hard_block
 # 
 # Top level modules:
 # 	sram
-# End time: 17:21:14 on Dec 16,2026, Elapsed time: 0:00:00
+# End time: 18:28:08 on Dec 16,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vlog  -work work +incdir+C:/Users/Alessandro/Documents/Verilog\ progetto\ Saletti/Progetto-FPGA-Mandelbrot {C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v}
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 18:28:09 on Dec 16,2026
+# vlog -reportprogress 300 -work work "+incdir+C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot" C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/ram32k.v 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module ram32k
+# 
+# Top level modules:
+# 	ram32k
+# End time: 18:28:09 on Dec 16,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # 
+cd /d "C:\Users\Alessandro\Documents\Verilog progetto Saletti\Progetto-FPGA-Mandelbrot\simulation"
+# wrong # args: should be "cd ?dirName?"
