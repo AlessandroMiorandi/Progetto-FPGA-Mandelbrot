@@ -1,18 +1,18 @@
-Fitter Status : Successful - Sat Dec  5 17:28:28 2026
+Fitter Status : Successful - Tue Dec 15 16:52:55 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : Mandelbrot_set_visualizer
-Top-level Entity Name : mandelbrot_pipeline_2
+Top-level Entity Name : sram2port64k
 Family : MAX 10
 Device : 10M50DAF484C7G
 Timing Models : Final
-Total logic elements : 833 / 49,760 ( 2 % )
-    Total combinational functions : 702 / 49,760 ( 1 % )
-    Dedicated logic registers : 542 / 49,760 ( 1 % )
-Total registers : 542
-Total pins : 91 / 360 ( 25 % )
-Total virtual pins : 18
-Total memory bits : 0 / 1,677,312 ( 0 % )
-Embedded Multiplier 9-bit elements : 8 / 288 ( 3 % )
+Total logic elements : 344 / 49,760 ( < 1 % )
+    Total combinational functions : 341 / 49,760 ( < 1 % )
+    Dedicated logic registers : 7 / 49,760 ( < 1 % )
+Total registers : 7
+Total pins : 105 / 360 ( 29 % )
+Total virtual pins : 0
+Total memory bits : 524,288 / 1,677,312 ( 31 % )
+Embedded Multiplier 9-bit elements : 0 / 288 ( 0 % )
 Total PLLs : 0 / 4 ( 0 % )
 UFM blocks : 0 / 1 ( 0 % )
 ADC blocks : 0 / 2 ( 0 % )
