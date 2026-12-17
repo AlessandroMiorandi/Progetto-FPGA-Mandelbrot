@@ -1,5 +1,17 @@
 
-State Machine - |sram|st_q
+State Machine - |DE10_LITE_top|VGAmanager:vga_inst|st_q
+Name st_q.R22 st_q.R21 st_q.R13 st_q.R12 st_q.R11 st_q.idle2 st_q.idle1 st_q.idle st_q.R23 
+st_q.idle 0 0 0 0 0 0 0 0 0 
+st_q.idle1 0 0 0 0 0 0 1 1 0 
+st_q.idle2 0 0 0 0 0 1 0 1 0 
+st_q.R11 0 0 0 0 1 0 0 1 0 
+st_q.R12 0 0 0 1 0 0 0 1 0 
+st_q.R13 0 0 1 0 0 0 0 1 0 
+st_q.R21 0 1 0 0 0 0 0 1 0 
+st_q.R22 1 0 0 0 0 0 0 1 0 
+st_q.R23 0 0 0 0 0 0 0 1 1 
+
+State Machine - |DE10_LITE_top|sram:sram_inst|st_q
 Name st_q.W1 st_q.R2 st_q.R1 st_q.W2 st_q.idle 
 st_q.idle 0 0 0 0 0 
 st_q.W2 0 0 0 1 1 

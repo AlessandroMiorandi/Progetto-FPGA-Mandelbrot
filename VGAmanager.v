@@ -1,17 +1,20 @@
-module VGAmanager (clock, reset, q_sram, addr_sram, req_sram, VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS);
-	
+module VGAmanager (
+    clock, reset, q_sram, ack_sram,
+    addr_sram, req_sram,
+    VGA_R, VGA_G, VGA_B, VGA_HS, VGA_VS);
+	 
 	input wire clock;
 	input wire reset;              // attivo alto
 	
 	input wire [39:0] q_sram;      // uscita della sram
 	input wire ack_sram;           // ack dalla sram  
 	
-	output wire [14:0] addr_sram; // definisce una locazione di memoria da 40 bit (corrispondente ad otto pixel) che deve essere letta
+	output wire [14:0] addr_sram; // contilene l'indirizzo della prossima locazione di memoria da 40 bit (corrispondente ad otto pixel) che deve essere letta, che corrisponde alla locazione sucessiva a quella che sta attualmente generando il segnale vga
 	output reg req_sram;          // se alto vuol dire che otto nuovi pixel devono essere letti dalla memoria
 	
-	output reg VGA_R[3:0]; //PIN_Y1, PIN_Y2, PIN_V1, PIN_AA1
-   output reg VGA_G[3:0]; //PIN_R1, PIN_R2, PIN_T2, PIN_W1
-   output reg VGA_B[3:0]; //PIN_N2, PIN_P4, PIN_T1, PIN_P1
+	output reg [3:0] VGA_R; //PIN_Y1, PIN_Y2, PIN_V1, PIN_AA1
+   output reg [3:0] VGA_G; //PIN_R1, PIN_R2, PIN_T2, PIN_W1
+   output reg [3:0] VGA_B; //PIN_N2, PIN_P4, PIN_T1, PIN_P1
 	output reg VGA_HS, VGA_VS; //PIN_N3, PIN_N1
 
 	// Definizione stati della MSF
@@ -83,10 +86,10 @@ module VGAmanager (clock, reset, q_sram, addr_sram, req_sram, VGA_R, VGA_G, VGA_
 			
 			idle1: begin
 			
-				if (contH_q[4:0]==5'b11111)
+				if (contH_q[4:0]==5'b11111) begin
 					st_d = R11;
 					req_sram = 1'b1;
-				else 
+				end else 
 					st_d = idle1;
 				
 			end
@@ -107,7 +110,7 @@ module VGAmanager (clock, reset, q_sram, addr_sram, req_sram, VGA_R, VGA_G, VGA_
 			
 				req_sram = 1'b1;
 			
-				if (ack_sram==1'b1 || contH_q[4:0]==5'b11101) begin
+				if (ack_sram==1'b1 || contH_q[4:0]==5'b11101) begin         // il timeout rappresentato dalla condizione contH_q[4:0]==5'b11101 non dovrebbe essere mai raggiunto ma l'ho aggiunto per sicurezza
 					st_d = R12;
 					req_sram = 1'b0;
 					addr_sram_d = (addr_sram_q==15'd30719) ? 15'd0 : addr_sram_q + 1;
@@ -140,7 +143,7 @@ module VGAmanager (clock, reset, q_sram, addr_sram, req_sram, VGA_R, VGA_G, VGA_
 			
 				req_sram = 1'b1;
 			
-				if (ack_sram==1'b1 || contH_q[4:0]==5'b11101) begin
+				if (ack_sram==1'b1 || contH_q[4:0]==5'b11101) begin         // il timeout rappresentato dalla condizione contH_q[4:0]==5'b11101 non dovrebbe essere mai raggiunto ma l'ho aggiunto per sicurezza
 					st_d = R22;
 					req_sram = 1'b0;
 					addr_sram_d = (addr_sram_q==15'd30719) ? 15'd0 : addr_sram_q + 1;
@@ -187,7 +190,7 @@ module VGAmanager (clock, reset, q_sram, addr_sram, req_sram, VGA_R, VGA_G, VGA_
 				
 			idle: begin
 			
-				if (contH_q < 12'd96)
+				if (contH_q < 12'd384)
 					VGA_HS = 1'b0;
 				if (contV_q < 10'd2)
 					VGA_VS = 1'b0;
@@ -197,177 +200,45 @@ module VGAmanager (clock, reset, q_sram, addr_sram, req_sram, VGA_R, VGA_G, VGA_
 			idle1, idle2, R11, R12, R13, R21, R22, R23: begin
 				
 				case (pixel)
-				
-					5'b00000: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd0;
-						VGA_B = 4'd6;
-					end
-					5'b00001: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd0;
-						VGA_B = 4'd9;
-					end
-					5'b00010: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd0;
-						VGA_B = 4'd12;
-					end
-					5'b00011: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd0;
-						VGA_B = 4'd15;
-					end
-					
-					5'b00100: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd3;
-						VGA_B = 4'd15;
-					end
-					5'b00101: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd6;
-						VGA_B = 4'd15;
-					end
-					5'b00110: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd9;
-						VGA_B = 4'd15;
-					end
-					5'b00111: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd12;
-						VGA_B = 4'd15;
-					end
-					
-					5'b01000: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd15;
-						VGA_B = 4'd15;
-					end
-					5'b01001: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd15;
-						VGA_B = 4'd12;
-					end
-					5'b01010: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd15;
-						VGA_B = 4'd9;
-					end
-					5'b01011: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd15;
-						VGA_B = 4'd6;
-					end
-					
-					5'b01100: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd15;
-						VGA_B = 4'd3;
-					end
-					5'b01101: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd15;
-						VGA_B = 4'd0;
-					end
-					5'b01110: begin
-						VGA_R = 4'd3;
-						VGA_G = 4'd15;
-						VGA_B = 4'd0;
-					end
-					5'b01111: begin
-						VGA_R = 4'd6;
-						VGA_G = 4'd15;
-						VGA_B = 4'd0;
-					end
-					
-					5'b10000: begin
-						VGA_R = 4'd9;
-						VGA_G = 4'd15;
-						VGA_B = 4'd0;
-					end
-					5'b10001: begin
-						VGA_R = 4'd12;
-						VGA_G = 4'd15;
-						VGA_B = 4'd0;
-					end
-					5'b10010: begin
-						VGA_R = 4'd15;
-						VGA_G = 4'd15;
-						VGA_B = 4'd0;
-					end
-					5'b10011: begin
-						VGA_R = 4'd15;
-						VGA_G = 4'd12;
-						VGA_B = 4'd0;
-					end
-					
-					5'b10100: begin
-						VGA_R = 4'd15;
-						VGA_G = 4'd9;
-						VGA_B = 4'd0;
-					end
-					5'b10101: begin
-						VGA_R = 4'd15;
-						VGA_G = 4'd6;
-						VGA_B = 4'd0;
-					end
-					5'b10110: begin
-						VGA_R = 4'd15;
-						VGA_G = 4'd3;
-						VGA_B = 4'd0;
-					end
-					5'b10111: begin
-						VGA_R = 4'd15;
-						VGA_G = 4'd0;
-						VGA_B = 4'd0;
-					end
-					
-					5'b11000: begin
-						VGA_R = 4'd13;
-						VGA_G = 4'd0;
-						VGA_B = 4'd1;
-					end
-					5'b11001: begin
-						VGA_R = 4'd11;
-						VGA_G = 4'd0;
-						VGA_B = 4'd1;
-					end
-					5'b11010: begin
-						VGA_R = 4'd9;
-						VGA_G = 4'd0;
-						VGA_B = 4'd2;
-					end
-					5'b11011: begin
-						VGA_R = 4'd7;
-						VGA_G = 4'd0;
-						VGA_B = 4'd3;
-					end
-					
-					5'b11100: begin
-						VGA_R = 4'd5;
-						VGA_G = 4'd0;
-						VGA_B = 4'd3;
-					end
-					5'b11101: begin
-						VGA_R = 4'd3;
-						VGA_G = 4'd0;
-						VGA_B = 4'd4;
-					end
-					5'b11110: begin
-						VGA_R = 4'd1;
-						VGA_G = 4'd0;
-						VGA_B = 4'd4;
-					end
-					5'b11111: begin
-						VGA_R = 4'd0;
-						VGA_G = 4'd0;
-						VGA_B = 4'd0;
-					end
-				
+
+					5'b00000: begin VGA_R = 4'd0;  VGA_G = 4'd1;  VGA_B = 4'd7;  end
+					5'b00001: begin VGA_R = 4'd0;  VGA_G = 4'd2;  VGA_B = 4'd10; end
+					5'b00010: begin VGA_R = 4'd0;  VGA_G = 4'd4;  VGA_B = 4'd13; end
+					5'b00011: begin VGA_R = 4'd0;  VGA_G = 4'd7;  VGA_B = 4'd15; end
+					5'b00100: begin VGA_R = 4'd0;  VGA_G = 4'd10; VGA_B = 4'd15; end
+					5'b00101: begin VGA_R = 4'd0;  VGA_G = 4'd12; VGA_B = 4'd13; end
+					5'b00110: begin VGA_R = 4'd1;  VGA_G = 4'd13; VGA_B = 4'd10; end
+					5'b00111: begin VGA_R = 4'd3;  VGA_G = 4'd14; VGA_B = 4'd7;  end
+
+					5'b01000: begin VGA_R = 4'd6;  VGA_G = 4'd14; VGA_B = 4'd4;  end
+					5'b01001: begin VGA_R = 4'd9;  VGA_G = 4'd14; VGA_B = 4'd2;  end
+					5'b01010: begin VGA_R = 4'd12; VGA_G = 4'd13; VGA_B = 4'd2;  end
+					5'b01011: begin VGA_R = 4'd14; VGA_G = 4'd12; VGA_B = 4'd1;  end
+					5'b01100: begin VGA_R = 4'd15; VGA_G = 4'd11; VGA_B = 4'd1;  end
+					5'b01101: begin VGA_R = 4'd15; VGA_G = 4'd9;  VGA_B = 4'd1;  end
+					5'b01110: begin VGA_R = 4'd15; VGA_G = 4'd7;  VGA_B = 4'd1;  end
+					5'b01111: begin VGA_R = 4'd15; VGA_G = 4'd5;  VGA_B = 4'd1;  end
+
+					5'b10000: begin VGA_R = 4'd15; VGA_G = 4'd3;  VGA_B = 4'd1;  end
+					5'b10001: begin VGA_R = 4'd15; VGA_G = 4'd2;  VGA_B = 4'd1;  end
+					5'b10010: begin VGA_R = 4'd15; VGA_G = 4'd1;  VGA_B = 4'd2;  end
+					5'b10011: begin VGA_R = 4'd14; VGA_G = 4'd1;  VGA_B = 4'd2;  end
+					5'b10100: begin VGA_R = 4'd14; VGA_G = 4'd0;  VGA_B = 4'd3;  end
+					5'b10101: begin VGA_R = 4'd13; VGA_G = 4'd0;  VGA_B = 4'd4;  end
+					5'b10110: begin VGA_R = 4'd12; VGA_G = 4'd0;  VGA_B = 4'd6;  end
+					5'b10111: begin VGA_R = 4'd11; VGA_G = 4'd0;  VGA_B = 4'd8;  end
+
+					5'b11000: begin VGA_R = 4'd10; VGA_G = 4'd0;  VGA_B = 4'd10; end
+					5'b11001: begin VGA_R = 4'd9;  VGA_G = 4'd0;  VGA_B = 4'd11; end
+					5'b11010: begin VGA_R = 4'd8;  VGA_G = 4'd0;  VGA_B = 4'd12; end
+					5'b11011: begin VGA_R = 4'd7;  VGA_G = 4'd0;  VGA_B = 4'd12; end
+					5'b11100: begin VGA_R = 4'd6;  VGA_G = 4'd1;  VGA_B = 4'd11; end
+					5'b11101: begin VGA_R = 4'd4;  VGA_G = 4'd1;  VGA_B = 4'd10; end
+					5'b11110: begin VGA_R = 4'd2;  VGA_G = 4'd1;  VGA_B = 4'd8;  end
+					5'b11111: begin VGA_R = 4'd0;  VGA_G = 4'd0;  VGA_B = 4'd0;  end
+
 				endcase
-				
+					
 			end
 			
 		endcase
@@ -383,7 +254,7 @@ module VGAmanager (clock, reset, q_sram, addr_sram, req_sram, VGA_R, VGA_G, VGA_
 			
 			contH_q <= 12'd0;
 			contV_q <= 10'd0;
-			addr_sram_q <= 15'd0;
+			addr_sram_q <= 15'd1;  // addr_sram contiene l'indirizzo della sucessiva parola da leggere, qunado stampo un nuovo frame suppongo che buff1 contenga già la prima parola e dunque leggo la seconda per prima 
 			buff1_q <= 40'd0;
 			buff2_q <= 40'd0;
 			st_q <= idle;

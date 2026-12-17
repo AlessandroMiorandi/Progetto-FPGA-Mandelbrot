@@ -1,4 +1,193 @@
-|sram
+|DE10_LITE_top
+CLOCK_50 => CLOCK_50.IN1
+KEY[0] => reset_button.IN1
+KEY[1] => ~NO_FANOUT~
+VGA_R[0] << VGAmanager:vga_inst.VGA_R
+VGA_R[1] << VGAmanager:vga_inst.VGA_R
+VGA_R[2] << VGAmanager:vga_inst.VGA_R
+VGA_R[3] << VGAmanager:vga_inst.VGA_R
+VGA_G[0] << VGAmanager:vga_inst.VGA_G
+VGA_G[1] << VGAmanager:vga_inst.VGA_G
+VGA_G[2] << VGAmanager:vga_inst.VGA_G
+VGA_G[3] << VGAmanager:vga_inst.VGA_G
+VGA_B[0] << VGAmanager:vga_inst.VGA_B
+VGA_B[1] << VGAmanager:vga_inst.VGA_B
+VGA_B[2] << VGAmanager:vga_inst.VGA_B
+VGA_B[3] << VGAmanager:vga_inst.VGA_B
+VGA_HS << VGAmanager:vga_inst.VGA_HS
+VGA_VS << VGAmanager:vga_inst.VGA_VS
+
+
+|DE10_LITE_top|pll100MHz:pll_inst
+areset => areset.IN1
+inclk0 => sub_wire1[0].IN1
+c0 <= altpll:altpll_component.clk
+locked <= altpll:altpll_component.locked
+
+
+|DE10_LITE_top|pll100MHz:pll_inst|altpll:altpll_component
+inclk[0] => pll100MHz_altpll:auto_generated.inclk[0]
+inclk[1] => pll100MHz_altpll:auto_generated.inclk[1]
+fbin => ~NO_FANOUT~
+pllena => ~NO_FANOUT~
+clkswitch => ~NO_FANOUT~
+areset => pll100MHz_altpll:auto_generated.areset
+pfdena => ~NO_FANOUT~
+clkena[0] => ~NO_FANOUT~
+clkena[1] => ~NO_FANOUT~
+clkena[2] => ~NO_FANOUT~
+clkena[3] => ~NO_FANOUT~
+clkena[4] => ~NO_FANOUT~
+clkena[5] => ~NO_FANOUT~
+extclkena[0] => ~NO_FANOUT~
+extclkena[1] => ~NO_FANOUT~
+extclkena[2] => ~NO_FANOUT~
+extclkena[3] => ~NO_FANOUT~
+scanclk => ~NO_FANOUT~
+scanclkena => ~NO_FANOUT~
+scanaclr => ~NO_FANOUT~
+scanread => ~NO_FANOUT~
+scanwrite => ~NO_FANOUT~
+scandata => ~NO_FANOUT~
+phasecounterselect[0] => ~NO_FANOUT~
+phasecounterselect[1] => ~NO_FANOUT~
+phasecounterselect[2] => ~NO_FANOUT~
+phasecounterselect[3] => ~NO_FANOUT~
+phaseupdown => ~NO_FANOUT~
+phasestep => ~NO_FANOUT~
+configupdate => ~NO_FANOUT~
+fbmimicbidir <> <GND>
+clk[0] <= clk[0].DB_MAX_OUTPUT_PORT_TYPE
+clk[1] <= clk[1].DB_MAX_OUTPUT_PORT_TYPE
+clk[2] <= clk[2].DB_MAX_OUTPUT_PORT_TYPE
+clk[3] <= clk[3].DB_MAX_OUTPUT_PORT_TYPE
+clk[4] <= clk[4].DB_MAX_OUTPUT_PORT_TYPE
+extclk[0] <= <GND>
+extclk[1] <= <GND>
+extclk[2] <= <GND>
+extclk[3] <= <GND>
+clkbad[0] <= <GND>
+clkbad[1] <= <GND>
+enable1 <= <GND>
+enable0 <= <GND>
+activeclock <= <GND>
+clkloss <= <GND>
+locked <= pll100MHz_altpll:auto_generated.locked
+scandataout <= <GND>
+scandone <= <GND>
+sclkout0 <= <GND>
+sclkout1 <= <GND>
+phasedone <= <GND>
+vcooverrange <= <GND>
+vcounderrange <= <GND>
+fbout <= <GND>
+fref <= <GND>
+icdrclk <= <GND>
+
+
+|DE10_LITE_top|pll100MHz:pll_inst|altpll:altpll_component|pll100MHz_altpll:auto_generated
+areset => pll_lock_sync.ACLR
+areset => pll1.ARESET
+clk[0] <= pll1.CLK
+clk[1] <= pll1.CLK1
+clk[2] <= pll1.CLK2
+clk[3] <= pll1.CLK3
+clk[4] <= pll1.CLK4
+inclk[0] => pll1.CLK
+inclk[1] => pll1.CLK1
+locked <= locked.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|DE10_LITE_top|reset_synchronizer:reset_inst
+clock => sync_ff[0].CLK
+clock => sync_ff[1].CLK
+reset_async => sync_ff[0].PRESET
+reset_async => sync_ff[1].PRESET
+reset_sync <= sync_ff[1].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|DE10_LITE_top|SRAM_writer:writer_inst
+clock => addr_w[0]~reg0.CLK
+clock => addr_w[1]~reg0.CLK
+clock => addr_w[2]~reg0.CLK
+clock => addr_w[3]~reg0.CLK
+clock => addr_w[4]~reg0.CLK
+clock => addr_w[5]~reg0.CLK
+clock => addr_w[6]~reg0.CLK
+clock => addr_w[7]~reg0.CLK
+clock => addr_w[8]~reg0.CLK
+clock => addr_w[9]~reg0.CLK
+clock => addr_w[10]~reg0.CLK
+clock => addr_w[11]~reg0.CLK
+clock => addr_w[12]~reg0.CLK
+clock => addr_w[13]~reg0.CLK
+clock => addr_w[14]~reg0.CLK
+clock => addr_w[15]~reg0.CLK
+clock => addr_w[16]~reg0.CLK
+clock => addr_w[17]~reg0.CLK
+reset => addr_w[0]~reg0.ACLR
+reset => addr_w[1]~reg0.ACLR
+reset => addr_w[2]~reg0.ACLR
+reset => addr_w[3]~reg0.ACLR
+reset => addr_w[4]~reg0.ACLR
+reset => addr_w[5]~reg0.ACLR
+reset => addr_w[6]~reg0.ACLR
+reset => addr_w[7]~reg0.ACLR
+reset => addr_w[8]~reg0.ACLR
+reset => addr_w[9]~reg0.ACLR
+reset => addr_w[10]~reg0.ACLR
+reset => addr_w[11]~reg0.ACLR
+reset => addr_w[12]~reg0.ACLR
+reset => addr_w[13]~reg0.ACLR
+reset => addr_w[14]~reg0.ACLR
+reset => addr_w[15]~reg0.ACLR
+reset => addr_w[16]~reg0.ACLR
+reset => addr_w[17]~reg0.ACLR
+ack_w => addr_w[17]~reg0.ENA
+ack_w => addr_w[16]~reg0.ENA
+ack_w => addr_w[15]~reg0.ENA
+ack_w => addr_w[14]~reg0.ENA
+ack_w => addr_w[13]~reg0.ENA
+ack_w => addr_w[12]~reg0.ENA
+ack_w => addr_w[11]~reg0.ENA
+ack_w => addr_w[10]~reg0.ENA
+ack_w => addr_w[9]~reg0.ENA
+ack_w => addr_w[8]~reg0.ENA
+ack_w => addr_w[7]~reg0.ENA
+ack_w => addr_w[6]~reg0.ENA
+ack_w => addr_w[5]~reg0.ENA
+ack_w => addr_w[4]~reg0.ENA
+ack_w => addr_w[3]~reg0.ENA
+ack_w => addr_w[2]~reg0.ENA
+ack_w => addr_w[1]~reg0.ENA
+ack_w => addr_w[0]~reg0.ENA
+req_w <= <VCC>
+addr_w[0] <= addr_w[0]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[1] <= addr_w[1]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[2] <= addr_w[2]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[3] <= addr_w[3]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[4] <= addr_w[4]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[5] <= addr_w[5]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[6] <= addr_w[6]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[7] <= addr_w[7]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[8] <= addr_w[8]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[9] <= addr_w[9]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[10] <= addr_w[10]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[11] <= addr_w[11]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[12] <= addr_w[12]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[13] <= addr_w[13]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[14] <= addr_w[14]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[15] <= addr_w[15]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[16] <= addr_w[16]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+addr_w[17] <= addr_w[17]~reg0.DB_MAX_OUTPUT_PORT_TYPE
+data[0] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+data[1] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+data[2] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+data[3] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+data[4] <= Add0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|DE10_LITE_top|sram:sram_inst
 clock => clock.IN5
 reset => reset.IN5
 addr_r[0] => addr_r_q[0].DATAIN
@@ -44,51 +233,51 @@ addr_w[17] => addr_w_q[17].DATAIN
 req_r => st_d.OUTPUTSELECT
 req_r => st_d.OUTPUTSELECT
 req_r => st_d.R1.DATAB
-q[0] << q_q[0].DB_MAX_OUTPUT_PORT_TYPE
-q[1] << q_q[1].DB_MAX_OUTPUT_PORT_TYPE
-q[2] << q_q[2].DB_MAX_OUTPUT_PORT_TYPE
-q[3] << q_q[3].DB_MAX_OUTPUT_PORT_TYPE
-q[4] << q_q[4].DB_MAX_OUTPUT_PORT_TYPE
-q[5] << q_q[5].DB_MAX_OUTPUT_PORT_TYPE
-q[6] << q_q[6].DB_MAX_OUTPUT_PORT_TYPE
-q[7] << q_q[7].DB_MAX_OUTPUT_PORT_TYPE
-q[8] << q_q[8].DB_MAX_OUTPUT_PORT_TYPE
-q[9] << q_q[9].DB_MAX_OUTPUT_PORT_TYPE
-q[10] << q_q[10].DB_MAX_OUTPUT_PORT_TYPE
-q[11] << q_q[11].DB_MAX_OUTPUT_PORT_TYPE
-q[12] << q_q[12].DB_MAX_OUTPUT_PORT_TYPE
-q[13] << q_q[13].DB_MAX_OUTPUT_PORT_TYPE
-q[14] << q_q[14].DB_MAX_OUTPUT_PORT_TYPE
-q[15] << q_q[15].DB_MAX_OUTPUT_PORT_TYPE
-q[16] << q_q[16].DB_MAX_OUTPUT_PORT_TYPE
-q[17] << q_q[17].DB_MAX_OUTPUT_PORT_TYPE
-q[18] << q_q[18].DB_MAX_OUTPUT_PORT_TYPE
-q[19] << q_q[19].DB_MAX_OUTPUT_PORT_TYPE
-q[20] << q_q[20].DB_MAX_OUTPUT_PORT_TYPE
-q[21] << q_q[21].DB_MAX_OUTPUT_PORT_TYPE
-q[22] << q_q[22].DB_MAX_OUTPUT_PORT_TYPE
-q[23] << q_q[23].DB_MAX_OUTPUT_PORT_TYPE
-q[24] << q_q[24].DB_MAX_OUTPUT_PORT_TYPE
-q[25] << q_q[25].DB_MAX_OUTPUT_PORT_TYPE
-q[26] << q_q[26].DB_MAX_OUTPUT_PORT_TYPE
-q[27] << q_q[27].DB_MAX_OUTPUT_PORT_TYPE
-q[28] << q_q[28].DB_MAX_OUTPUT_PORT_TYPE
-q[29] << q_q[29].DB_MAX_OUTPUT_PORT_TYPE
-q[30] << q_q[30].DB_MAX_OUTPUT_PORT_TYPE
-q[31] << q_q[31].DB_MAX_OUTPUT_PORT_TYPE
-q[32] << q_q[32].DB_MAX_OUTPUT_PORT_TYPE
-q[33] << q_q[33].DB_MAX_OUTPUT_PORT_TYPE
-q[34] << q_q[34].DB_MAX_OUTPUT_PORT_TYPE
-q[35] << q_q[35].DB_MAX_OUTPUT_PORT_TYPE
-q[36] << q_q[36].DB_MAX_OUTPUT_PORT_TYPE
-q[37] << q_q[37].DB_MAX_OUTPUT_PORT_TYPE
-q[38] << q_q[38].DB_MAX_OUTPUT_PORT_TYPE
-q[39] << q_q[39].DB_MAX_OUTPUT_PORT_TYPE
-ack_w << ack_w.DB_MAX_OUTPUT_PORT_TYPE
-ack_r << ack_r.DB_MAX_OUTPUT_PORT_TYPE
+q[0] <= q_q[0].DB_MAX_OUTPUT_PORT_TYPE
+q[1] <= q_q[1].DB_MAX_OUTPUT_PORT_TYPE
+q[2] <= q_q[2].DB_MAX_OUTPUT_PORT_TYPE
+q[3] <= q_q[3].DB_MAX_OUTPUT_PORT_TYPE
+q[4] <= q_q[4].DB_MAX_OUTPUT_PORT_TYPE
+q[5] <= q_q[5].DB_MAX_OUTPUT_PORT_TYPE
+q[6] <= q_q[6].DB_MAX_OUTPUT_PORT_TYPE
+q[7] <= q_q[7].DB_MAX_OUTPUT_PORT_TYPE
+q[8] <= q_q[8].DB_MAX_OUTPUT_PORT_TYPE
+q[9] <= q_q[9].DB_MAX_OUTPUT_PORT_TYPE
+q[10] <= q_q[10].DB_MAX_OUTPUT_PORT_TYPE
+q[11] <= q_q[11].DB_MAX_OUTPUT_PORT_TYPE
+q[12] <= q_q[12].DB_MAX_OUTPUT_PORT_TYPE
+q[13] <= q_q[13].DB_MAX_OUTPUT_PORT_TYPE
+q[14] <= q_q[14].DB_MAX_OUTPUT_PORT_TYPE
+q[15] <= q_q[15].DB_MAX_OUTPUT_PORT_TYPE
+q[16] <= q_q[16].DB_MAX_OUTPUT_PORT_TYPE
+q[17] <= q_q[17].DB_MAX_OUTPUT_PORT_TYPE
+q[18] <= q_q[18].DB_MAX_OUTPUT_PORT_TYPE
+q[19] <= q_q[19].DB_MAX_OUTPUT_PORT_TYPE
+q[20] <= q_q[20].DB_MAX_OUTPUT_PORT_TYPE
+q[21] <= q_q[21].DB_MAX_OUTPUT_PORT_TYPE
+q[22] <= q_q[22].DB_MAX_OUTPUT_PORT_TYPE
+q[23] <= q_q[23].DB_MAX_OUTPUT_PORT_TYPE
+q[24] <= q_q[24].DB_MAX_OUTPUT_PORT_TYPE
+q[25] <= q_q[25].DB_MAX_OUTPUT_PORT_TYPE
+q[26] <= q_q[26].DB_MAX_OUTPUT_PORT_TYPE
+q[27] <= q_q[27].DB_MAX_OUTPUT_PORT_TYPE
+q[28] <= q_q[28].DB_MAX_OUTPUT_PORT_TYPE
+q[29] <= q_q[29].DB_MAX_OUTPUT_PORT_TYPE
+q[30] <= q_q[30].DB_MAX_OUTPUT_PORT_TYPE
+q[31] <= q_q[31].DB_MAX_OUTPUT_PORT_TYPE
+q[32] <= q_q[32].DB_MAX_OUTPUT_PORT_TYPE
+q[33] <= q_q[33].DB_MAX_OUTPUT_PORT_TYPE
+q[34] <= q_q[34].DB_MAX_OUTPUT_PORT_TYPE
+q[35] <= q_q[35].DB_MAX_OUTPUT_PORT_TYPE
+q[36] <= q_q[36].DB_MAX_OUTPUT_PORT_TYPE
+q[37] <= q_q[37].DB_MAX_OUTPUT_PORT_TYPE
+q[38] <= q_q[38].DB_MAX_OUTPUT_PORT_TYPE
+q[39] <= q_q[39].DB_MAX_OUTPUT_PORT_TYPE
+ack_w <= ack_w.DB_MAX_OUTPUT_PORT_TYPE
+ack_r <= ack_r.DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram0
+|DE10_LITE_top|sram:sram_inst|ram32k:ram0
 aclr => aclr.IN1
 address[0] => address[0].IN1
 address[1] => address[1].IN1
@@ -126,7 +315,7 @@ q[6] <= altsyncram:altsyncram_component.q_a
 q[7] <= altsyncram:altsyncram_component.q_a
 
 
-|sram|ram32k:ram0|altsyncram:altsyncram_component
+|DE10_LITE_top|sram:sram_inst|ram32k:ram0|altsyncram:altsyncram_component
 wren_a => altsyncram_rpf1:auto_generated.wren_a
 rden_a => altsyncram_rpf1:auto_generated.rden_a
 wren_b => ~NO_FANOUT~
@@ -182,7 +371,7 @@ eccstatus[1] <= <GND>
 eccstatus[2] <= <GND>
 
 
-|sram|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+|DE10_LITE_top|sram:sram_inst|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
 aclr0 => ram_block1a0.CLR0
 aclr0 => ram_block1a1.CLR0
 aclr0 => ram_block1a2.CLR0
@@ -754,7 +943,7 @@ wren_a => _.IN1
 wren_a => wren_a_store.DATAIN
 
 
-|sram|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
+|DE10_LITE_top|sram:sram_inst|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -773,7 +962,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
+|DE10_LITE_top|sram:sram_inst|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -792,7 +981,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
+|DE10_LITE_top|sram:sram_inst|ram32k:ram0|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
 data[0] => _.IN0
 data[0] => _.IN0
 data[1] => _.IN0
@@ -931,7 +1120,7 @@ sel[1] => _.IN0
 sel[1] => _.IN0
 
 
-|sram|ram32k:ram1
+|DE10_LITE_top|sram:sram_inst|ram32k:ram1
 aclr => aclr.IN1
 address[0] => address[0].IN1
 address[1] => address[1].IN1
@@ -969,7 +1158,7 @@ q[6] <= altsyncram:altsyncram_component.q_a
 q[7] <= altsyncram:altsyncram_component.q_a
 
 
-|sram|ram32k:ram1|altsyncram:altsyncram_component
+|DE10_LITE_top|sram:sram_inst|ram32k:ram1|altsyncram:altsyncram_component
 wren_a => altsyncram_rpf1:auto_generated.wren_a
 rden_a => altsyncram_rpf1:auto_generated.rden_a
 wren_b => ~NO_FANOUT~
@@ -1025,7 +1214,7 @@ eccstatus[1] <= <GND>
 eccstatus[2] <= <GND>
 
 
-|sram|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+|DE10_LITE_top|sram:sram_inst|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
 aclr0 => ram_block1a0.CLR0
 aclr0 => ram_block1a1.CLR0
 aclr0 => ram_block1a2.CLR0
@@ -1597,7 +1786,7 @@ wren_a => _.IN1
 wren_a => wren_a_store.DATAIN
 
 
-|sram|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
+|DE10_LITE_top|sram:sram_inst|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -1616,7 +1805,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
+|DE10_LITE_top|sram:sram_inst|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -1635,7 +1824,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
+|DE10_LITE_top|sram:sram_inst|ram32k:ram1|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
 data[0] => _.IN0
 data[0] => _.IN0
 data[1] => _.IN0
@@ -1774,7 +1963,7 @@ sel[1] => _.IN0
 sel[1] => _.IN0
 
 
-|sram|ram32k:ram2
+|DE10_LITE_top|sram:sram_inst|ram32k:ram2
 aclr => aclr.IN1
 address[0] => address[0].IN1
 address[1] => address[1].IN1
@@ -1812,7 +2001,7 @@ q[6] <= altsyncram:altsyncram_component.q_a
 q[7] <= altsyncram:altsyncram_component.q_a
 
 
-|sram|ram32k:ram2|altsyncram:altsyncram_component
+|DE10_LITE_top|sram:sram_inst|ram32k:ram2|altsyncram:altsyncram_component
 wren_a => altsyncram_rpf1:auto_generated.wren_a
 rden_a => altsyncram_rpf1:auto_generated.rden_a
 wren_b => ~NO_FANOUT~
@@ -1868,7 +2057,7 @@ eccstatus[1] <= <GND>
 eccstatus[2] <= <GND>
 
 
-|sram|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+|DE10_LITE_top|sram:sram_inst|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
 aclr0 => ram_block1a0.CLR0
 aclr0 => ram_block1a1.CLR0
 aclr0 => ram_block1a2.CLR0
@@ -2440,7 +2629,7 @@ wren_a => _.IN1
 wren_a => wren_a_store.DATAIN
 
 
-|sram|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
+|DE10_LITE_top|sram:sram_inst|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -2459,7 +2648,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
+|DE10_LITE_top|sram:sram_inst|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -2478,7 +2667,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
+|DE10_LITE_top|sram:sram_inst|ram32k:ram2|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
 data[0] => _.IN0
 data[0] => _.IN0
 data[1] => _.IN0
@@ -2617,7 +2806,7 @@ sel[1] => _.IN0
 sel[1] => _.IN0
 
 
-|sram|ram32k:ram3
+|DE10_LITE_top|sram:sram_inst|ram32k:ram3
 aclr => aclr.IN1
 address[0] => address[0].IN1
 address[1] => address[1].IN1
@@ -2655,7 +2844,7 @@ q[6] <= altsyncram:altsyncram_component.q_a
 q[7] <= altsyncram:altsyncram_component.q_a
 
 
-|sram|ram32k:ram3|altsyncram:altsyncram_component
+|DE10_LITE_top|sram:sram_inst|ram32k:ram3|altsyncram:altsyncram_component
 wren_a => altsyncram_rpf1:auto_generated.wren_a
 rden_a => altsyncram_rpf1:auto_generated.rden_a
 wren_b => ~NO_FANOUT~
@@ -2711,7 +2900,7 @@ eccstatus[1] <= <GND>
 eccstatus[2] <= <GND>
 
 
-|sram|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+|DE10_LITE_top|sram:sram_inst|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
 aclr0 => ram_block1a0.CLR0
 aclr0 => ram_block1a1.CLR0
 aclr0 => ram_block1a2.CLR0
@@ -3283,7 +3472,7 @@ wren_a => _.IN1
 wren_a => wren_a_store.DATAIN
 
 
-|sram|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
+|DE10_LITE_top|sram:sram_inst|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -3302,7 +3491,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
+|DE10_LITE_top|sram:sram_inst|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -3321,7 +3510,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
+|DE10_LITE_top|sram:sram_inst|ram32k:ram3|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
 data[0] => _.IN0
 data[0] => _.IN0
 data[1] => _.IN0
@@ -3460,7 +3649,7 @@ sel[1] => _.IN0
 sel[1] => _.IN0
 
 
-|sram|ram32k:ram4
+|DE10_LITE_top|sram:sram_inst|ram32k:ram4
 aclr => aclr.IN1
 address[0] => address[0].IN1
 address[1] => address[1].IN1
@@ -3498,7 +3687,7 @@ q[6] <= altsyncram:altsyncram_component.q_a
 q[7] <= altsyncram:altsyncram_component.q_a
 
 
-|sram|ram32k:ram4|altsyncram:altsyncram_component
+|DE10_LITE_top|sram:sram_inst|ram32k:ram4|altsyncram:altsyncram_component
 wren_a => altsyncram_rpf1:auto_generated.wren_a
 rden_a => altsyncram_rpf1:auto_generated.rden_a
 wren_b => ~NO_FANOUT~
@@ -3554,7 +3743,7 @@ eccstatus[1] <= <GND>
 eccstatus[2] <= <GND>
 
 
-|sram|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
+|DE10_LITE_top|sram:sram_inst|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated
 aclr0 => ram_block1a0.CLR0
 aclr0 => ram_block1a1.CLR0
 aclr0 => ram_block1a2.CLR0
@@ -4126,7 +4315,7 @@ wren_a => _.IN1
 wren_a => wren_a_store.DATAIN
 
 
-|sram|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
+|DE10_LITE_top|sram:sram_inst|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:decode3
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -4145,7 +4334,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
+|DE10_LITE_top|sram:sram_inst|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|decode_c7a:rden_decode
 data[0] => w_anode226w[1].IN0
 data[0] => w_anode239w[1].IN1
 data[0] => w_anode247w[1].IN0
@@ -4164,7 +4353,7 @@ eq[2] <= w_anode247w[2].DB_MAX_OUTPUT_PORT_TYPE
 eq[3] <= w_anode255w[2].DB_MAX_OUTPUT_PORT_TYPE
 
 
-|sram|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
+|DE10_LITE_top|sram:sram_inst|ram32k:ram4|altsyncram:altsyncram_component|altsyncram_rpf1:auto_generated|mux_s1b:mux2
 data[0] => _.IN0
 data[0] => _.IN0
 data[1] => _.IN0
@@ -4301,5 +4490,355 @@ sel[1] => _.IN0
 sel[1] => _.IN0
 sel[1] => _.IN0
 sel[1] => _.IN0
+
+
+|DE10_LITE_top|VGAmanager:vga_inst
+clock => buff2_q[0].CLK
+clock => buff2_q[1].CLK
+clock => buff2_q[2].CLK
+clock => buff2_q[3].CLK
+clock => buff2_q[4].CLK
+clock => buff2_q[5].CLK
+clock => buff2_q[6].CLK
+clock => buff2_q[7].CLK
+clock => buff2_q[8].CLK
+clock => buff2_q[9].CLK
+clock => buff2_q[10].CLK
+clock => buff2_q[11].CLK
+clock => buff2_q[12].CLK
+clock => buff2_q[13].CLK
+clock => buff2_q[14].CLK
+clock => buff2_q[15].CLK
+clock => buff2_q[16].CLK
+clock => buff2_q[17].CLK
+clock => buff2_q[18].CLK
+clock => buff2_q[19].CLK
+clock => buff2_q[20].CLK
+clock => buff2_q[21].CLK
+clock => buff2_q[22].CLK
+clock => buff2_q[23].CLK
+clock => buff2_q[24].CLK
+clock => buff2_q[25].CLK
+clock => buff2_q[26].CLK
+clock => buff2_q[27].CLK
+clock => buff2_q[28].CLK
+clock => buff2_q[29].CLK
+clock => buff2_q[30].CLK
+clock => buff2_q[31].CLK
+clock => buff2_q[32].CLK
+clock => buff2_q[33].CLK
+clock => buff2_q[34].CLK
+clock => buff2_q[35].CLK
+clock => buff2_q[36].CLK
+clock => buff2_q[37].CLK
+clock => buff2_q[38].CLK
+clock => buff2_q[39].CLK
+clock => buff1_q[0].CLK
+clock => buff1_q[1].CLK
+clock => buff1_q[2].CLK
+clock => buff1_q[3].CLK
+clock => buff1_q[4].CLK
+clock => buff1_q[5].CLK
+clock => buff1_q[6].CLK
+clock => buff1_q[7].CLK
+clock => buff1_q[8].CLK
+clock => buff1_q[9].CLK
+clock => buff1_q[10].CLK
+clock => buff1_q[11].CLK
+clock => buff1_q[12].CLK
+clock => buff1_q[13].CLK
+clock => buff1_q[14].CLK
+clock => buff1_q[15].CLK
+clock => buff1_q[16].CLK
+clock => buff1_q[17].CLK
+clock => buff1_q[18].CLK
+clock => buff1_q[19].CLK
+clock => buff1_q[20].CLK
+clock => buff1_q[21].CLK
+clock => buff1_q[22].CLK
+clock => buff1_q[23].CLK
+clock => buff1_q[24].CLK
+clock => buff1_q[25].CLK
+clock => buff1_q[26].CLK
+clock => buff1_q[27].CLK
+clock => buff1_q[28].CLK
+clock => buff1_q[29].CLK
+clock => buff1_q[30].CLK
+clock => buff1_q[31].CLK
+clock => buff1_q[32].CLK
+clock => buff1_q[33].CLK
+clock => buff1_q[34].CLK
+clock => buff1_q[35].CLK
+clock => buff1_q[36].CLK
+clock => buff1_q[37].CLK
+clock => buff1_q[38].CLK
+clock => buff1_q[39].CLK
+clock => addr_sram_q[0].CLK
+clock => addr_sram_q[1].CLK
+clock => addr_sram_q[2].CLK
+clock => addr_sram_q[3].CLK
+clock => addr_sram_q[4].CLK
+clock => addr_sram_q[5].CLK
+clock => addr_sram_q[6].CLK
+clock => addr_sram_q[7].CLK
+clock => addr_sram_q[8].CLK
+clock => addr_sram_q[9].CLK
+clock => addr_sram_q[10].CLK
+clock => addr_sram_q[11].CLK
+clock => addr_sram_q[12].CLK
+clock => addr_sram_q[13].CLK
+clock => addr_sram_q[14].CLK
+clock => contV_q[0].CLK
+clock => contV_q[1].CLK
+clock => contV_q[2].CLK
+clock => contV_q[3].CLK
+clock => contV_q[4].CLK
+clock => contV_q[5].CLK
+clock => contV_q[6].CLK
+clock => contV_q[7].CLK
+clock => contV_q[8].CLK
+clock => contV_q[9].CLK
+clock => contH_q[0].CLK
+clock => contH_q[1].CLK
+clock => contH_q[2].CLK
+clock => contH_q[3].CLK
+clock => contH_q[4].CLK
+clock => contH_q[5].CLK
+clock => contH_q[6].CLK
+clock => contH_q[7].CLK
+clock => contH_q[8].CLK
+clock => contH_q[9].CLK
+clock => contH_q[10].CLK
+clock => contH_q[11].CLK
+clock => st_q~1.DATAIN
+reset => buff2_q[0].ACLR
+reset => buff2_q[1].ACLR
+reset => buff2_q[2].ACLR
+reset => buff2_q[3].ACLR
+reset => buff2_q[4].ACLR
+reset => buff2_q[5].ACLR
+reset => buff2_q[6].ACLR
+reset => buff2_q[7].ACLR
+reset => buff2_q[8].ACLR
+reset => buff2_q[9].ACLR
+reset => buff2_q[10].ACLR
+reset => buff2_q[11].ACLR
+reset => buff2_q[12].ACLR
+reset => buff2_q[13].ACLR
+reset => buff2_q[14].ACLR
+reset => buff2_q[15].ACLR
+reset => buff2_q[16].ACLR
+reset => buff2_q[17].ACLR
+reset => buff2_q[18].ACLR
+reset => buff2_q[19].ACLR
+reset => buff2_q[20].ACLR
+reset => buff2_q[21].ACLR
+reset => buff2_q[22].ACLR
+reset => buff2_q[23].ACLR
+reset => buff2_q[24].ACLR
+reset => buff2_q[25].ACLR
+reset => buff2_q[26].ACLR
+reset => buff2_q[27].ACLR
+reset => buff2_q[28].ACLR
+reset => buff2_q[29].ACLR
+reset => buff2_q[30].ACLR
+reset => buff2_q[31].ACLR
+reset => buff2_q[32].ACLR
+reset => buff2_q[33].ACLR
+reset => buff2_q[34].ACLR
+reset => buff2_q[35].ACLR
+reset => buff2_q[36].ACLR
+reset => buff2_q[37].ACLR
+reset => buff2_q[38].ACLR
+reset => buff2_q[39].ACLR
+reset => buff1_q[0].ACLR
+reset => buff1_q[1].ACLR
+reset => buff1_q[2].ACLR
+reset => buff1_q[3].ACLR
+reset => buff1_q[4].ACLR
+reset => buff1_q[5].ACLR
+reset => buff1_q[6].ACLR
+reset => buff1_q[7].ACLR
+reset => buff1_q[8].ACLR
+reset => buff1_q[9].ACLR
+reset => buff1_q[10].ACLR
+reset => buff1_q[11].ACLR
+reset => buff1_q[12].ACLR
+reset => buff1_q[13].ACLR
+reset => buff1_q[14].ACLR
+reset => buff1_q[15].ACLR
+reset => buff1_q[16].ACLR
+reset => buff1_q[17].ACLR
+reset => buff1_q[18].ACLR
+reset => buff1_q[19].ACLR
+reset => buff1_q[20].ACLR
+reset => buff1_q[21].ACLR
+reset => buff1_q[22].ACLR
+reset => buff1_q[23].ACLR
+reset => buff1_q[24].ACLR
+reset => buff1_q[25].ACLR
+reset => buff1_q[26].ACLR
+reset => buff1_q[27].ACLR
+reset => buff1_q[28].ACLR
+reset => buff1_q[29].ACLR
+reset => buff1_q[30].ACLR
+reset => buff1_q[31].ACLR
+reset => buff1_q[32].ACLR
+reset => buff1_q[33].ACLR
+reset => buff1_q[34].ACLR
+reset => buff1_q[35].ACLR
+reset => buff1_q[36].ACLR
+reset => buff1_q[37].ACLR
+reset => buff1_q[38].ACLR
+reset => buff1_q[39].ACLR
+reset => addr_sram_q[0].PRESET
+reset => addr_sram_q[1].ACLR
+reset => addr_sram_q[2].ACLR
+reset => addr_sram_q[3].ACLR
+reset => addr_sram_q[4].ACLR
+reset => addr_sram_q[5].ACLR
+reset => addr_sram_q[6].ACLR
+reset => addr_sram_q[7].ACLR
+reset => addr_sram_q[8].ACLR
+reset => addr_sram_q[9].ACLR
+reset => addr_sram_q[10].ACLR
+reset => addr_sram_q[11].ACLR
+reset => addr_sram_q[12].ACLR
+reset => addr_sram_q[13].ACLR
+reset => addr_sram_q[14].ACLR
+reset => contV_q[0].ACLR
+reset => contV_q[1].ACLR
+reset => contV_q[2].ACLR
+reset => contV_q[3].ACLR
+reset => contV_q[4].ACLR
+reset => contV_q[5].ACLR
+reset => contV_q[6].ACLR
+reset => contV_q[7].ACLR
+reset => contV_q[8].ACLR
+reset => contV_q[9].ACLR
+reset => contH_q[0].ACLR
+reset => contH_q[1].ACLR
+reset => contH_q[2].ACLR
+reset => contH_q[3].ACLR
+reset => contH_q[4].ACLR
+reset => contH_q[5].ACLR
+reset => contH_q[6].ACLR
+reset => contH_q[7].ACLR
+reset => contH_q[8].ACLR
+reset => contH_q[9].ACLR
+reset => contH_q[10].ACLR
+reset => contH_q[11].ACLR
+reset => st_q~3.DATAIN
+q_sram[0] => buff1_q[0].DATAIN
+q_sram[0] => buff2_q[0].DATAIN
+q_sram[1] => buff1_q[1].DATAIN
+q_sram[1] => buff2_q[1].DATAIN
+q_sram[2] => buff1_q[2].DATAIN
+q_sram[2] => buff2_q[2].DATAIN
+q_sram[3] => buff1_q[3].DATAIN
+q_sram[3] => buff2_q[3].DATAIN
+q_sram[4] => buff1_q[4].DATAIN
+q_sram[4] => buff2_q[4].DATAIN
+q_sram[5] => buff1_q[5].DATAIN
+q_sram[5] => buff2_q[5].DATAIN
+q_sram[6] => buff1_q[6].DATAIN
+q_sram[6] => buff2_q[6].DATAIN
+q_sram[7] => buff1_q[7].DATAIN
+q_sram[7] => buff2_q[7].DATAIN
+q_sram[8] => buff1_q[8].DATAIN
+q_sram[8] => buff2_q[8].DATAIN
+q_sram[9] => buff1_q[9].DATAIN
+q_sram[9] => buff2_q[9].DATAIN
+q_sram[10] => buff1_q[10].DATAIN
+q_sram[10] => buff2_q[10].DATAIN
+q_sram[11] => buff1_q[11].DATAIN
+q_sram[11] => buff2_q[11].DATAIN
+q_sram[12] => buff1_q[12].DATAIN
+q_sram[12] => buff2_q[12].DATAIN
+q_sram[13] => buff1_q[13].DATAIN
+q_sram[13] => buff2_q[13].DATAIN
+q_sram[14] => buff1_q[14].DATAIN
+q_sram[14] => buff2_q[14].DATAIN
+q_sram[15] => buff1_q[15].DATAIN
+q_sram[15] => buff2_q[15].DATAIN
+q_sram[16] => buff1_q[16].DATAIN
+q_sram[16] => buff2_q[16].DATAIN
+q_sram[17] => buff1_q[17].DATAIN
+q_sram[17] => buff2_q[17].DATAIN
+q_sram[18] => buff1_q[18].DATAIN
+q_sram[18] => buff2_q[18].DATAIN
+q_sram[19] => buff1_q[19].DATAIN
+q_sram[19] => buff2_q[19].DATAIN
+q_sram[20] => buff1_q[20].DATAIN
+q_sram[20] => buff2_q[20].DATAIN
+q_sram[21] => buff1_q[21].DATAIN
+q_sram[21] => buff2_q[21].DATAIN
+q_sram[22] => buff1_q[22].DATAIN
+q_sram[22] => buff2_q[22].DATAIN
+q_sram[23] => buff1_q[23].DATAIN
+q_sram[23] => buff2_q[23].DATAIN
+q_sram[24] => buff1_q[24].DATAIN
+q_sram[24] => buff2_q[24].DATAIN
+q_sram[25] => buff1_q[25].DATAIN
+q_sram[25] => buff2_q[25].DATAIN
+q_sram[26] => buff1_q[26].DATAIN
+q_sram[26] => buff2_q[26].DATAIN
+q_sram[27] => buff1_q[27].DATAIN
+q_sram[27] => buff2_q[27].DATAIN
+q_sram[28] => buff1_q[28].DATAIN
+q_sram[28] => buff2_q[28].DATAIN
+q_sram[29] => buff1_q[29].DATAIN
+q_sram[29] => buff2_q[29].DATAIN
+q_sram[30] => buff1_q[30].DATAIN
+q_sram[30] => buff2_q[30].DATAIN
+q_sram[31] => buff1_q[31].DATAIN
+q_sram[31] => buff2_q[31].DATAIN
+q_sram[32] => buff1_q[32].DATAIN
+q_sram[32] => buff2_q[32].DATAIN
+q_sram[33] => buff1_q[33].DATAIN
+q_sram[33] => buff2_q[33].DATAIN
+q_sram[34] => buff1_q[34].DATAIN
+q_sram[34] => buff2_q[34].DATAIN
+q_sram[35] => buff1_q[35].DATAIN
+q_sram[35] => buff2_q[35].DATAIN
+q_sram[36] => buff1_q[36].DATAIN
+q_sram[36] => buff2_q[36].DATAIN
+q_sram[37] => buff1_q[37].DATAIN
+q_sram[37] => buff2_q[37].DATAIN
+q_sram[38] => buff1_q[38].DATAIN
+q_sram[38] => buff2_q[38].DATAIN
+q_sram[39] => buff1_q[39].DATAIN
+q_sram[39] => buff2_q[39].DATAIN
+ack_sram => always1.IN1
+addr_sram[0] <= addr_sram_q[0].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[1] <= addr_sram_q[1].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[2] <= addr_sram_q[2].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[3] <= addr_sram_q[3].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[4] <= addr_sram_q[4].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[5] <= addr_sram_q[5].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[6] <= addr_sram_q[6].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[7] <= addr_sram_q[7].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[8] <= addr_sram_q[8].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[9] <= addr_sram_q[9].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[10] <= addr_sram_q[10].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[11] <= addr_sram_q[11].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[12] <= addr_sram_q[12].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[13] <= addr_sram_q[13].DB_MAX_OUTPUT_PORT_TYPE
+addr_sram[14] <= addr_sram_q[14].DB_MAX_OUTPUT_PORT_TYPE
+req_sram <= Selector5.DB_MAX_OUTPUT_PORT_TYPE
+VGA_R[0] <= VGA_R.DB_MAX_OUTPUT_PORT_TYPE
+VGA_R[1] <= VGA_R.DB_MAX_OUTPUT_PORT_TYPE
+VGA_R[2] <= VGA_R.DB_MAX_OUTPUT_PORT_TYPE
+VGA_R[3] <= VGA_R.DB_MAX_OUTPUT_PORT_TYPE
+VGA_G[0] <= VGA_G.DB_MAX_OUTPUT_PORT_TYPE
+VGA_G[1] <= VGA_G.DB_MAX_OUTPUT_PORT_TYPE
+VGA_G[2] <= VGA_G.DB_MAX_OUTPUT_PORT_TYPE
+VGA_G[3] <= VGA_G.DB_MAX_OUTPUT_PORT_TYPE
+VGA_B[0] <= VGA_B.DB_MAX_OUTPUT_PORT_TYPE
+VGA_B[1] <= VGA_B.DB_MAX_OUTPUT_PORT_TYPE
+VGA_B[2] <= VGA_B.DB_MAX_OUTPUT_PORT_TYPE
+VGA_B[3] <= VGA_B.DB_MAX_OUTPUT_PORT_TYPE
+VGA_HS <= VGA_HS.DB_MAX_OUTPUT_PORT_TYPE
+VGA_VS <= VGA_VS.DB_MAX_OUTPUT_PORT_TYPE
 
 

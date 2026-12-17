@@ -1,18 +1,18 @@
-Fitter Status : Successful - Wed Dec 16 18:27:32 2026
+Fitter Status : Successful - Thu Dec 17 22:05:53 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : Mandelbrot_set_visualizer
-Top-level Entity Name : sram
+Top-level Entity Name : DE10_LITE_top
 Family : MAX 10
 Device : 10M50DAF484C7G
 Timing Models : Final
-Total logic elements : 169 / 49,760 ( < 1 % )
-    Total combinational functions : 158 / 49,760 ( < 1 % )
-    Dedicated logic registers : 87 / 49,760 ( < 1 % )
-Total registers : 87
-Total pins : 83 / 360 ( 23 % )
-Total virtual pins : 1
+Total logic elements : 376 / 49,760 ( < 1 % )
+    Total combinational functions : 359 / 49,760 ( < 1 % )
+    Dedicated logic registers : 234 / 49,760 ( < 1 % )
+Total registers : 234
+Total pins : 17 / 360 ( 5 % )
+Total virtual pins : 0
 Total memory bits : 1,310,720 / 1,677,312 ( 78 % )
 Embedded Multiplier 9-bit elements : 0 / 288 ( 0 % )
-Total PLLs : 0 / 4 ( 0 % )
+Total PLLs : 1 / 4 ( 25 % )
 UFM blocks : 0 / 1 ( 0 % )
 ADC blocks : 0 / 2 ( 0 % )
