@@ -222,3 +222,4 @@ set_global_assignment -name VERILOG_FILE mandelbrot_pipeline_2.v
 set_global_assignment -name VERILOG_FILE Mandelbrot_pipeline_2_tb.v
 set_global_assignment -name VERILOG_FILE sram.v
 set_global_assignment -name QIP_FILE ram32k.qip
+set_global_assignment -name VERILOG_FILE VGAmanager.v

@@ -25,7 +25,7 @@ module sram (clock, reset, addr_r, data, req_w, addr_w, req_r, q, ack_w, ack_r);
 	output reg ack_w;              // diventa alto per un ciclo di clock per segnalare che la richiesta di scrittura e' stata accolta
 	output reg ack_r;              // diventa alto per un ciclo di clock per segnalare che la richiesta di lettura e' stata accolta
 
-	// Definizione stati della MS
+	// Definizione stati della MSF
 	parameter W1=3'b000, W2=3'b001, R1=3'b010, R2=3'b011, idle=3'b100;
 
 	// Definizione dei nodi interni del modulo
