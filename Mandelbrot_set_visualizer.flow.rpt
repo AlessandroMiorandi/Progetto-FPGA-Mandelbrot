@@ -1,5 +1,5 @@
 Flow report for Mandelbrot_set_visualizer
-Thu Dec 17 23:37:49 2026
+Sun Dec 27 01:23:22 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -41,22 +41,22 @@ on the Quartus Prime software download page.
 +--------------------------------------------------------------------------------------+
 ; Flow Summary                                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Flow Status                        ; Successful - Thu Dec 17 23:37:49 2026           ;
+; Flow Status                        ; Successful - Sun Dec 27 01:23:22 2026           ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                      ; Mandelbrot_set_visualizer                       ;
-; Top-level Entity Name              ; DE10_LITE_top                                   ;
+; Top-level Entity Name              ; mandelbrot_pipeline_2                           ;
 ; Family                             ; MAX 10                                          ;
 ; Device                             ; 10M50DAF484C7G                                  ;
 ; Timing Models                      ; Final                                           ;
-; Total logic elements               ; 384 / 49,760 ( < 1 % )                          ;
-;     Total combinational functions  ; 367 / 49,760 ( < 1 % )                          ;
-;     Dedicated logic registers      ; 234 / 49,760 ( < 1 % )                          ;
-; Total registers                    ; 234                                             ;
-; Total pins                         ; 17 / 360 ( 5 % )                                ;
+; Total logic elements               ; 812 / 49,760 ( 2 % )                            ;
+;     Total combinational functions  ; 664 / 49,760 ( 1 % )                            ;
+;     Dedicated logic registers      ; 542 / 49,760 ( 1 % )                            ;
+; Total registers                    ; 542                                             ;
+; Total pins                         ; 109 / 360 ( 30 % )                              ;
 ; Total virtual pins                 ; 0                                               ;
-; Total memory bits                  ; 1,310,720 / 1,677,312 ( 78 % )                  ;
-; Embedded Multiplier 9-bit elements ; 0 / 288 ( 0 % )                                 ;
-; Total PLLs                         ; 1 / 4 ( 25 % )                                  ;
+; Total memory bits                  ; 0 / 1,677,312 ( 0 % )                           ;
+; Embedded Multiplier 9-bit elements ; 8 / 288 ( 3 % )                                 ;
+; Total PLLs                         ; 0 / 4 ( 0 % )                                   ;
 ; UFM blocks                         ; 0 / 1 ( 0 % )                                   ;
 ; ADC blocks                         ; 0 / 2 ( 0 % )                                   ;
 +------------------------------------+-------------------------------------------------+
@@ -67,42 +67,42 @@ on the Quartus Prime software download page.
 +-------------------+---------------------------+
 ; Option            ; Setting                   ;
 +-------------------+---------------------------+
-; Start date & time ; 12/17/2026 23:37:06       ;
+; Start date & time ; 12/27/2026 01:22:33       ;
 ; Main task         ; Compilation               ;
 ; Revision Name     ; Mandelbrot_set_visualizer ;
 +-------------------+---------------------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------------+
-; Flow Non-Default Global Settings                                                                                                              ;
-+-----------------------------------------+----------------------------------------+---------------------------+---------------+----------------+
-; Assignment Name                         ; Value                                  ; Default Value             ; Entity Name   ; Section Id     ;
-+-----------------------------------------+----------------------------------------+---------------------------+---------------+----------------+
-; ALM_REGISTER_PACKING_EFFORT             ; High                                   ; Medium                    ; --            ; --             ;
-; COMPILER_SIGNATURE_ID                   ; 202993581572435.179754702607072        ; --                        ; --            ; --             ;
-; EDA_OUTPUT_DATA_FORMAT                  ; Verilog Hdl                            ; --                        ; --            ; eda_simulation ;
-; EDA_SIMULATION_TOOL                     ; Questa Altera FPGA (Verilog)           ; <None>                    ; --            ; --             ;
-; EDA_TIME_SCALE                          ; 1 ps                                   ; --                        ; --            ; eda_simulation ;
-; MAX_CORE_JUNCTION_TEMP                  ; 85                                     ; --                        ; --            ; --             ;
-; MIN_CORE_JUNCTION_TEMP                  ; 0                                      ; --                        ; --            ; --             ;
-; MISC_FILE                               ; ram32k.bsf                             ; --                        ; --            ; --             ;
-; MISC_FILE                               ; ram32k_inst.v                          ; --                        ; --            ; --             ;
-; MISC_FILE                               ; ram32k_bb.v                            ; --                        ; --            ; --             ;
-; MISC_FILE                               ; ram32k.cmp                             ; --                        ; --            ; --             ;
-; MISC_FILE                               ; pll100MHz.bsf                          ; --                        ; --            ; --             ;
-; MISC_FILE                               ; pll100MHz_inst.v                       ; --                        ; --            ; --             ;
-; MISC_FILE                               ; pll100MHz_bb.v                         ; --                        ; --            ; --             ;
-; MISC_FILE                               ; pll100MHz.cmp                          ; --                        ; --            ; --             ;
-; MISC_FILE                               ; pll100MHz.ppf                          ; --                        ; --            ; --             ;
-; OPTIMIZATION_MODE                       ; Aggressive Area                        ; Balanced                  ; --            ; --             ;
-; PARTITION_COLOR                         ; -- (Not supported for targeted family) ; --                        ; DE10_LITE_top ; Top            ;
-; PARTITION_FITTER_PRESERVATION_LEVEL     ; -- (Not supported for targeted family) ; --                        ; DE10_LITE_top ; Top            ;
-; PARTITION_NETLIST_TYPE                  ; -- (Not supported for targeted family) ; --                        ; DE10_LITE_top ; Top            ;
-; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA ; On                                     ; Off                       ; --            ; --             ;
-; POWER_BOARD_THERMAL_MODEL               ; None (CONSERVATIVE)                    ; --                        ; --            ; --             ;
-; POWER_PRESET_COOLING_SOLUTION           ; 23 MM HEAT SINK WITH 200 LFPM AIRFLOW  ; --                        ; --            ; --             ;
-; TOP_LEVEL_ENTITY                        ; DE10_LITE_top                          ; Mandelbrot_set_visualizer ; --            ; --             ;
-+-----------------------------------------+----------------------------------------+---------------------------+---------------+----------------+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Flow Non-Default Global Settings                                                                                                                      ;
++-----------------------------------------+----------------------------------------+---------------------------+-----------------------+----------------+
+; Assignment Name                         ; Value                                  ; Default Value             ; Entity Name           ; Section Id     ;
++-----------------------------------------+----------------------------------------+---------------------------+-----------------------+----------------+
+; ALM_REGISTER_PACKING_EFFORT             ; High                                   ; Medium                    ; --                    ; --             ;
+; COMPILER_SIGNATURE_ID                   ; 1082874020179.179833095307988          ; --                        ; --                    ; --             ;
+; EDA_OUTPUT_DATA_FORMAT                  ; Verilog Hdl                            ; --                        ; --                    ; eda_simulation ;
+; EDA_SIMULATION_TOOL                     ; Questa Altera FPGA (Verilog)           ; <None>                    ; --                    ; --             ;
+; EDA_TIME_SCALE                          ; 1 ps                                   ; --                        ; --                    ; eda_simulation ;
+; MAX_CORE_JUNCTION_TEMP                  ; 85                                     ; --                        ; --                    ; --             ;
+; MIN_CORE_JUNCTION_TEMP                  ; 0                                      ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; ram32k.bsf                             ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; ram32k_inst.v                          ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; ram32k_bb.v                            ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; ram32k.cmp                             ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; pll100MHz.bsf                          ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; pll100MHz_inst.v                       ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; pll100MHz_bb.v                         ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; pll100MHz.cmp                          ; --                        ; --                    ; --             ;
+; MISC_FILE                               ; pll100MHz.ppf                          ; --                        ; --                    ; --             ;
+; OPTIMIZATION_MODE                       ; Aggressive Area                        ; Balanced                  ; --                    ; --             ;
+; PARTITION_COLOR                         ; -- (Not supported for targeted family) ; --                        ; mandelbrot_pipeline_2 ; Top            ;
+; PARTITION_FITTER_PRESERVATION_LEVEL     ; -- (Not supported for targeted family) ; --                        ; mandelbrot_pipeline_2 ; Top            ;
+; PARTITION_NETLIST_TYPE                  ; -- (Not supported for targeted family) ; --                        ; mandelbrot_pipeline_2 ; Top            ;
+; PHYSICAL_SYNTHESIS_COMBO_LOGIC_FOR_AREA ; On                                     ; Off                       ; --                    ; --             ;
+; POWER_BOARD_THERMAL_MODEL               ; None (CONSERVATIVE)                    ; --                        ; --                    ; --             ;
+; POWER_PRESET_COOLING_SOLUTION           ; 23 MM HEAT SINK WITH 200 LFPM AIRFLOW  ; --                        ; --                    ; --             ;
+; TOP_LEVEL_ENTITY                        ; mandelbrot_pipeline_2                  ; Mandelbrot_set_visualizer ; --                    ; --             ;
++-----------------------------------------+----------------------------------------+---------------------------+-----------------------+----------------+
 
 
 +--------------------------------------------------------------------------------------------------------------------------+
@@ -110,12 +110,12 @@ on the Quartus Prime software download page.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:00:13     ; 1.0                     ; 4770 MB             ; 00:00:29                           ;
-; Fitter               ; 00:00:18     ; 1.1                     ; 5376 MB             ; 00:00:24                           ;
-; Assembler            ; 00:00:03     ; 1.0                     ; 4729 MB             ; 00:00:03                           ;
-; Timing Analyzer      ; 00:00:04     ; 1.4                     ; 4855 MB             ; 00:00:05                           ;
-; EDA Netlist Writer   ; 00:00:00     ; 1.0                     ; 4670 MB             ; 00:00:01                           ;
-; Total                ; 00:00:38     ; --                      ; --                  ; 00:01:02                           ;
+; Analysis & Synthesis ; 00:00:14     ; 1.0                     ; 4764 MB             ; 00:00:31                           ;
+; Fitter               ; 00:00:22     ; 1.1                     ; 5378 MB             ; 00:00:29                           ;
+; Assembler            ; 00:00:03     ; 1.0                     ; 4745 MB             ; 00:00:03                           ;
+; Timing Analyzer      ; 00:00:04     ; 1.2                     ; 4832 MB             ; 00:00:04                           ;
+; EDA Netlist Writer   ; 00:00:01     ; 1.0                     ; 4653 MB             ; 00:00:01                           ;
+; Total                ; 00:00:44     ; --                      ; --                  ; 00:01:08                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

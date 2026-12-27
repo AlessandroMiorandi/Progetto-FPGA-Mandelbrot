@@ -1,16 +1,16 @@
-Analysis & Synthesis Status : Successful - Thu Dec 17 23:37:19 2026
+Analysis & Synthesis Status : Successful - Sun Dec 27 01:22:47 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : Mandelbrot_set_visualizer
-Top-level Entity Name : DE10_LITE_top
+Top-level Entity Name : mandelbrot_pipeline_2
 Family : MAX 10
-Total logic elements : 484
-    Total combinational functions : 364
-    Dedicated logic registers : 234
-Total registers : 234
-Total pins : 17
+Total logic elements : 1,084
+    Total combinational functions : 663
+    Dedicated logic registers : 668
+Total registers : 668
+Total pins : 109
 Total virtual pins : 0
-Total memory bits : 1,310,720
-Embedded Multiplier 9-bit elements : 0
-Total PLLs : 1
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 8
+Total PLLs : 0
 UFM blocks : 0
 ADC blocks : 0

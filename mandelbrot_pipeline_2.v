@@ -2,7 +2,7 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 	
 	input wire clk, reset, start;     //start = segnale da parte dello scheduler che indica che il nuovo c è pronto
 	input wire signed [35:0] c_re;
-	input wire signed [35:0] c_im;    //parte reale ed immaginaria di c (C2, 2.35)
+	input wire signed [35:0] c_im;    //parte reale ed immaginaria di c (C2, 2.34)
 	input wire [15:0] n_max;          //numero massimo di iterazioni prima di raggiungere la condizione di escape (non viene salvato internamente ma deve essere fornito durante tutto il calcolo dell'orbita)
 	
 	output reg done, parity;          //done = una delle due orbite ha raggiunto la condizione di escape, parity = dice quale delle due orbite ha raggiunto escape
@@ -52,6 +52,8 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 	wire signed [37:0] y_next;         //C2, 4.34
 	wire signed [17:0] in_mult_a_h, in_mult_b_h;
 	wire        [17:0] in_mult_a_l, in_mult_b_l;
+	wire signed [35:0] out_mult_hh, out_mult_hl, out_mult_lh;
+	wire        [35:0] out_mult_ll;
 	wire signed [35:0] c_re_curr;       //C2, 2.34
 	wire signed [35:0] c_im_curr;       //C2, 2.34
 	wire signed [37:0] xxyy;				//C2, 4.34
@@ -68,6 +70,23 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 	assign c_im_curr = (st_q==S4 || st_q==reset4 || st_q==startS34) ? c_im2_q : c_im1_q;
 	assign xxyy = R5_q + R6_q;
 	
+	assign out_mult_hh = in_mult_a_h * in_mult_b_h;
+	
+	prod_sig_unsig mult_hl (
+		 .dataa_0 (in_mult_a_h),
+		 .datab_0 (in_mult_b_l),
+		 .result  (out_mult_hl)
+	);
+	
+	prod_sig_unsig mult_lh (
+		 .dataa_0 (in_mult_b_h),
+		 .datab_0 (in_mult_a_l),
+		 .result  (out_mult_lh)
+	);
+	
+	assign out_mult_ll = in_mult_a_l * in_mult_b_l;
+	
+	
 	// Calcolo del nuovo stato della macchina
 	always @ (*) begin
 	
@@ -79,10 +98,10 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 		R1_1_d=R1_1_q;
 	   R1_2_d=R1_2_q;
 	
-		R2_1_d=in_mult_a_h*in_mult_b_h;  
-		R2_2_d=in_mult_a_h*in_mult_b_l; 
-		R2_3_d=in_mult_a_l*in_mult_b_h; 
-		R2_4_d=in_mult_a_l*in_mult_b_l; 
+		R2_1_d=out_mult_hh;
+		R2_2_d=out_mult_hl; 
+		R2_3_d=out_mult_lh; 
+		R2_4_d=out_mult_ll; 
 	
 		R3_1_d=R2_1_q;
 	   R3_2_d=R2_2_q;
@@ -91,7 +110,7 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 		R4_1_d=R3_1_q; 
 		R4_2_d={{2{R3_2_q[35]}}, R3_2_q}+{{1{R3_3_q[36]}}, R3_3_q};
 	
-		R5_d={R4_1_q, 1'b0, 1'b0}+(R4_2_q>>>18);
+		R5_d={R4_1_q, 1'b0, 1'b0}+(R4_2_q>>>16);
 		R6_d=R5_q;
 		R7_d=R5_q+c_re_curr;
 
@@ -103,7 +122,7 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 		case (st_q)
 		
 			S1: begin					
-				if ((y_next[37]!=y_next[36])||(y_next[36]!=y_next[35])||cont1_q==n_max) begin
+				if ((y_next[37]!=y_next[36])||(y_next[36]!=y_next[35])) begin
 					
 					st_d = idleS16;
 					R2_1_d=R2_1_q;  
@@ -119,7 +138,6 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 				end else begin
 					
 					st_d = S2;
-					cont1_d = cont1_q+1;
 					
 				end
 				
@@ -132,18 +150,27 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 				
 			end
 			
-			S3: begin     
-				if ((xxyy[37]!=1'b0)||(xxyy[36]!=1'b0) || (x_next[37]!=x_next[36])||(x_next[36]!=x_next[35]))
+			S3: begin      
+			   if ((xxyy[37]!=1'b0)||(xxyy[36]!=1'b0)||cont2_q==n_max) begin
+				
 					st_d = idleS34;
-				else
-				   st_d = S4;
+					
+				end else begin
+				
+					cont2_d = cont2_q+1;
+				   if ((x_next[37]!=x_next[36])||(x_next[36]!=x_next[35]))
+						st_d = idleS34;
+					else
+						st_d = S4;
+						
+				end
 				
 				R1_1_d=x_next[35:0];
 
-			end              
+			end                 
 			
 			S4: begin	   	
-				if ((y_next[37]!=y_next[36])||(y_next[36]!=y_next[35])||cont2_q==n_max) begin
+				if ((y_next[37]!=y_next[36])||(y_next[36]!=y_next[35])) begin
 					
 					st_d = idleS34;
 					R2_1_d=R2_1_q;  
@@ -159,7 +186,6 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 				end else begin
 					
 					st_d = S5;
-					cont2_d = cont2_q+1;
 					
 				end
 				
@@ -173,10 +199,19 @@ module mandelbrot_pipeline_2 (clk, reset, c_re, c_im, n_max, start, done, n, par
 			end
 			
 			S6: begin      
-			   if ((xxyy[37]!=1'b0)||(xxyy[36]!=1'b0) || (x_next[37]!=x_next[36])||(x_next[36]!=x_next[35]))
+			   if ((xxyy[37]!=1'b0)||(xxyy[36]!=1'b0)||cont1_q==n_max) begin
+				
 					st_d = idleS16;
-				else
-				   st_d = S1;
+					
+				end else begin
+				
+					cont1_d = cont1_q+1;
+				   if ((x_next[37]!=x_next[36])||(x_next[36]!=x_next[35]))
+						st_d = idleS16;
+					else
+						st_d = S1;
+						
+				end
 				
 				R1_1_d=x_next[35:0];
 

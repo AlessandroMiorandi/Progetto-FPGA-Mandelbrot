@@ -1,1 +1,5 @@
 v1
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,prod_sig_unsig:mult_lh|altmult_add:ALTMULT_ADD_component|mult_add_cjg2:auto_generated|ded_mult_1n51:ded_mult1|mac_out3,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,prod_sig_unsig:mult_hl|altmult_add:ALTMULT_ADD_component|mult_add_cjg2:auto_generated|ded_mult_1n51:ded_mult1|mac_out3,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,lpm_mult:Mult1|mult_4os:auto_generated|mac_out2,
+DSP_BALANCING_IMPLEMENTATION,DSP_BLOCKS,lpm_mult:Mult0|mult_3hs:auto_generated|mac_out2,
