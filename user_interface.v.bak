@@ -1,0 +1,16 @@
+/*
+* Progetto di Progettazione di sistemi digitali
+*
+* Visualizzatore del frattale di Mandelbrot
+*
+* Alessandro Miorandi e Michele Agosti
+*
+* A.a. 2026/2027
+*
+* Modulo di acquisizione delle impostazioni dall'utente
+* Il calcolatore interagisce con l'esterno utilizzando i dieci interruttori e i due
+* pulsanti presenti sulla scheda DE10 Lite.
+* Essi hanno queste funzioni:
+* - 
+* 
+*/
