@@ -23,29 +23,187 @@
 * 		colori usata viene replicata nell'insieme dei possibili indici a cui le succes-
 *		sioni dei pixel raggiungono il valore di soglia prefissato, cioè 2;
 * 
-* per i pulsanti, invece, si ha quanto segue:
-* - KEY0 -> applicazione delle impostazioni specificate attraverso gli interruttori.
+* per il pulsante, invece, si ha quanto segue:
+* - KEY0 -> applicazione delle impostazioni specificate attraverso gli interruttori;
+*		il pulsante, quando premuto, dà un valore di 0 logico.
 */
 
 module	user_interface(clk, rst, sw_pos, sw_zoom, sw_n_max, sw_col, key0,
-								x_centre, y_centre, zoom, n_max, n_col);
+								x_centre, y_centre, zoom, n_max, log_n_max, n_col);
 								
-input	wire	clk, rst;
-input wire [3:0]	sw_pos;
-input wire [1:0]	sw_zoom;
-input wire [1:0]	sw_n_max;
-input wire [1:0]	sw_col;
-input	wire	key0;
+input	wire	clk, rst;					// Reset attivo alto e asincrono
+input wire [3:0]	sw_pos;				// Traslazione del centro della schermata
+input wire [1:0]	sw_zoom;				// Ingrandimento e rimpicciolimento
+input wire [1:0]	sw_n_max;			// Raddoppiamento o dimezzamento numero iterazioni
+input wire [1:0]	sw_col;				// Raddoppiamento o dimezzamento ripetizioni colori
+input	wire	key0;							// Applicazione delle impostazioni
 	
-output reg [35:0]	x_centre;
-output reg [35:0]	y_centre;
-output reg [26:0] zoom;
-output reg [15:0] n_max;
-output reg [10:0] n_col;
+output reg [35:0]	centre_re;			// Parte reale del centro corrente
+output reg [35:0]	centre_im;			// Parte immaginaria del centro coorente
+output reg [4:0] 	zoom;					// log2 dell'ingrandimento corrente (fino a 2^27)
+output reg [15:0] n_max;				// Numero massimo corrente delle iterazioni
+output reg [3:0]	log_n_max;			// log2-1 del numero massimo corrente delle iterazioni
+output reg [3:0] 	n_col;				// log2 del numero ripetizioni della gamma cromatica (fino a 2^11)
 
+// Segnali dei sincronizzatori dei dati d'ingresso al sistema
+// I segnali "int" sono in uscita dal primo registro sincronizzatore, quelli
+// "synch" dal secondo, e sono utilizzabili dalla rete.
+reg [3:0]	sw_pos_int;
+reg [1:0]	sw_zoom_int;
+reg [1:0]	sw_n_max_int;
+reg [1:0]	sw_col_int;
+reg	key0_int;
+reg [3:0]	sw_pos_synch;
+reg [1:0]	sw_zoom_synch;
+reg [1:0]	sw_n_max_synch;
+reg [1:0]	sw_col_synch;
+reg	key0_synch;
+
+// Stati della macchina a stati finiti
+parameter [2:0]	RESET = 2'b000;
+parameter [2:0]	WAIT_FOR_PRESS = 2'b011;
+parameter [2:0]	WAIT_FOR_RELEASE = 2'b101;
+reg [2:0]	curr_st;			// Stato corrente
+reg [2:0]	next_st;			// Stato aggiornato
+
+// Variabili in ingresso e in uscita ai flip-flop d'uscita
+reg [35:0]	centre_re_d;
+reg [35:0]	centre_re_q;
+reg [35:0]	centre_im_d;
+reg [35:0]	centre_im_q;
+reg [4:0]	zoom_d;
+reg [4:0]	zoom_q;
+reg [15:0]	n_max_d;
+reg [15:0]	n_max_q;
+reg [3:0]	log_n_max_d;
+reg [3:0]	log_n_max_q;
+reg [3:0]	n_col_d;
+reg [3:0]	n_col_q;
+
+
+	// Sincronizzatori dei dati acquisiti dagli interruttori e dal pulsante
+	always @ (posedge clk, posedge rst)		
+		if (rst == 1'b1)			// Reset asincrono
+			begin
+				sw_pos_int = 4'b0000;
+				sw_pos_synch = 4'b0000;
+				sw_zoom_int = 2'b00;
+				sw_zoom_synch = 2'b00;
+				sw_n_max_int = 2'b00;
+				sw_n_max_synch = 2'b00;
+				sw_col_int = 2'b00;
+				sw_col_synch = 2'b00;
+				key0_int = 1'b0;
+				key0_synch = 1'b0;
+			end
+		else
+			begin
+				sw_pos_int <= sw_pos;
+				sw_pos_synch <= sw_pos_int;
+				sw_zoom_int <= sw_zoom;
+				sw_zoom_synch <= sw_zoom_int;
+				sw_n_max_int <= sw_n_max;
+				sw_n_max_synch <= sw_n_max_int;
+				sw_col_int <= sw_col;
+				sw_col_synch <= sw_col_int;
+				key0_int <= key0;
+				key0_synch <= key0_int;
+			end
 	
+	// Calcolo dello stato aggiornato della macchina
+	always @ (key0_synch) begin		
+		case (curr_st)
+			RESET:
+				next_st = WAIT_FOR_PRESS;
+			WAIT_FOR_PRESS:
+				next_st = (key0_synch == 1'b0) ? WAIT_FOR_RELEASE : curr_st;
+			WAIT_FOR_RELEASE:
+				next_st = (key0_synch == 1'b1) ? WAIT_FOR_PRESS : curr_st;
+			default:
+				next_st = RESET;
+	end
 	
+	// Aggiornamento dello stato della rete
+	always @ (posedge clk, posedge rst)
+		if (rst == 1'b1)		// Reset asincrono
+			curr_st = RESET;
+		else
+			curr_st <= next_st;
+	
+	// Calcolo dei segnali in uscita dalla rete
+	// La macchina è definita secondo il modello di Mealy sincrono.
+	always @ (posedge clk, posedge rst) begin
+	
+		if (rst == 1'b1)		// Reset asincrono
+			begin
+				centre_re_q = 36{1'b0};
+				centre_im_q = 36{1'b0};
+				zoom_q = 5'b00000;
+				n_max_q = {8{1'b0}, 8{1'b1}};	// 2^8 - 1
+				log_n_max_q = 4'b0111;				// log2(n_max + 1) - 1
+				n_col_q = 4'b0011;					// floor((n_max - 1) / 31)
+			end
+		else
+			begin
+				case (curr_st)
+					RESET:
+						begin
+							centre_re_d = 36{1'b0};
+							centre_im_d = 36{1'b0};
+							zoom_d = 5'b00000;
+							n_max_d = {8{1'b0}, 8{1'b1}};
+							log_n_max_d = 4'b0111;
+							n_col_d = 4'b0011;
+						end
+					WAIT_FOR_PRESS:
+						begin
+							centre_re_d = centre_re_q;
+							centre_im_d = centre_im_q;
+							zoom_d = zoom_q;
+							n_max_d = n_max_q;
+							log_n_max_d = log_n_max_q;
+							n_col_d = n_col_q;
+						end
+					WAIT_FOR_RELEASE:
+						begin
+							
+						end
+						
+				centre_re_q <= centre_re_d;
+				centre_im_q <= centre_im_d;
+				zoom_q <= zoom_d;
+				n_max_q <= n_max_d;
+				log_n_max_q <= log_n_max_d;
+				n_col_q <= n_col_d;
+				
+			end
+	end
+	
+	assign centre_re = centre_re_q;
+	assign centre_im = centre_im_q;
+	assign zoom = zoom_q;
+	assign n_max = n_max_q;
+	assign log_n_max = log_n_max_q;
+	assign n_col = n_col_q;
+
 endmodule
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
