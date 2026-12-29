@@ -38,12 +38,12 @@ input wire [1:0]	sw_n_max;			// Raddoppiamento o dimezzamento numero iterazioni
 input wire [1:0]	sw_col;				// Raddoppiamento o dimezzamento ripetizioni colori
 input	wire	key0;							// Applicazione delle impostazioni
 	
-output reg [35:0]	centre_re;			// Parte reale del centro corrente
-output reg [35:0]	centre_im;			// Parte immaginaria del centro coorente
-output reg [4:0] 	zoom;					// log2 dell'ingrandimento corrente (fino a 2^27)
-output reg [15:0] n_max;				// Numero massimo corrente delle iterazioni
-output reg [3:0]	log_n_max;			// log2-1 del numero massimo corrente delle iterazioni
-output reg [3:0] 	n_col;				// log2 del numero ripetizioni della gamma cromatica (fino a 2^11)
+output reg signed [35:0]	centre_re;			// Parte reale del centro corrente
+output reg signed [35:0]	centre_im;			// Parte immaginaria del centro coorente
+output reg [4:0] 	zoom;								// log2 dell'ingrandimento corrente (fino a 2^27)
+output reg [15:0] n_max;							// Numero massimo corrente delle iterazioni
+output reg [3:0]	log_n_max;						// log2-1 del numero massimo corrente delle iterazioni
+output reg [3:0] 	n_col;							// log2 del numero ripetizioni della gamma cromatica (fino a 2^11)
 
 // Segnali dei sincronizzatori dei dati d'ingresso al sistema
 // I segnali "int" sono in uscita dal primo registro sincronizzatore, quelli
@@ -67,10 +67,10 @@ reg [2:0]	curr_st;			// Stato corrente
 reg [2:0]	next_st;			// Stato aggiornato
 
 // Variabili in ingresso e in uscita ai flip-flop d'uscita
-reg [35:0]	centre_re_d;
-reg [35:0]	centre_re_q;
-reg [35:0]	centre_im_d;
-reg [35:0]	centre_im_q;
+reg signed [35:0]	centre_re_d;
+reg signed [35:0]	centre_re_q;
+reg signed [35:0]	centre_im_d;
+reg signed [35:0]	centre_im_q;
 reg [4:0]	zoom_d;
 reg [4:0]	zoom_q;
 reg [15:0]	n_max_d;
@@ -80,6 +80,18 @@ reg [3:0]	log_n_max_q;
 reg [3:0]	n_col_d;
 reg [3:0]	n_col_q;
 
+// Vettore contentente (11 >> zoom_d) per valutare la fattibilità di uno spostamento
+// del centro dell'immagine (le coordinate risultanti non devono uscire da [-2,2]):
+// basta sommare/sottrarre displacement_d alle coordinate.
+reg signed [30:0]	displacement_d;								// C2, nel formato [4.27]
+reg signed [30:0]	displacement_q;
+reg signed [30:0]	offset_d;										// C2, [4.27]; entità dello spostamento
+reg signed [30:0] offset_q;
+// C2, [4.27]; i 29 bit più significativi di centre_re_q con due bit di estensione in testa
+reg signed [30:0]	centre_re_cut;
+// C2, [4.27]; i 29 bit più significativi di centre_im_q con due bit di estensione in testa
+reg signed [30:0]	centre_im_cut;
+reg signed [30:0]	sum_up, sum_down, sum_left, sum_right;	// C2, [4.27]; risultati delle somme per la verifica
 
 	// Sincronizzatori dei dati acquisiti dagli interruttori e dal pulsante
 	always @ (posedge clk, posedge rst)		
@@ -119,7 +131,7 @@ reg [3:0]	n_col_q;
 				next_st = (key0_synch == 1'b0) ? WAIT_FOR_RELEASE : curr_st;
 			WAIT_FOR_RELEASE:
 				next_st = (key0_synch == 1'b1) ? WAIT_FOR_PRESS : curr_st;
-			default:
+			default:			// Caso di errore nella variabile di stato
 				next_st = RESET;
 	end
 	
@@ -132,51 +144,83 @@ reg [3:0]	n_col_q;
 	
 	// Calcolo dei segnali in uscita dalla rete
 	// La macchina è definita secondo il modello di Mealy sincrono.
-	always @ (posedge clk, posedge rst) begin
-	
-		if (rst == 1'b1)		// Reset asincrono
-			begin
-				centre_re_q = 36{1'b0};
-				centre_im_q = 36{1'b0};
-				zoom_q = 5'b00000;
-				n_max_q = {8{1'b0}, 8{1'b1}};	// 2^8 - 1
-				log_n_max_q = 4'b0111;				// log2(n_max + 1) - 1
-				n_col_q = 4'b0011;					// floor((n_max - 1) / 31)
-			end
-		else
-			begin
-				case (curr_st)
-					RESET:
-						begin
-							centre_re_d = 36{1'b0};
-							centre_im_d = 36{1'b0};
-							zoom_d = 5'b00000;
-							n_max_d = {8{1'b0}, 8{1'b1}};
-							log_n_max_d = 4'b0111;
-							n_col_d = 4'b0011;
-						end
-					WAIT_FOR_PRESS:
-						begin
-							centre_re_d = centre_re_q;
-							centre_im_d = centre_im_q;
-							zoom_d = zoom_q;
-							n_max_d = n_max_q;
-							log_n_max_d = log_n_max_q;
-							n_col_d = n_col_q;
-						end
-					WAIT_FOR_RELEASE:
-						begin
-							
-						end
-						
-				centre_re_q <= centre_re_d;
-				centre_im_q <= centre_im_d;
-				zoom_q <= zoom_d;
-				n_max_q <= n_max_d;
-				log_n_max_q <= log_n_max_d;
-				n_col_q <= n_col_d;
+	assign sum_up = centre_im_cut + displacement_d;
+	assign sum_down = centre_im_cut - displacement_d;
+	assign sum_left = centre_re_cut - displacement_d;
+	assign sum_right = centre_re_cut + displacement_d;
+	always @ (*) begin
+		centre_re_d = centre_re_q;
+		centre_re_cut = {2{centre_re_q[35]}, centre_re_q[35:7]};
+		centre_im_d = centre_im_q;
+		centre_im_cut = {2{centre_im_q[35]}, centre_im_q[35:7]};
+		zoom_d = zoom_q;
+		n_max_d = n_max_q;
+		log_n_max_d = log_n_max_q;
+		n_col_d = n_col_q;
+		displacement_d = displacement_q;
+		offset_d = offset_q;
+		
+		case (curr_st)
+		
+			RESET:
+				begin
+					centre_re_d = 36{1'b0};
+					centre_im_d = 36{1'b0};
+					zoom_d = 5'b00000;
+					n_max_d = {8{1'b0}, 8{1'b1}};					// 2^8 - 1
+					log_n_max_d = 4'b0111;							// log2(n_max + 1) - 1
+					n_col_d = 4'b0011;								// floor((n_max - 1) / 31)
+					displcaement_d = {4'b0011, 27{1'b0}};		// 011 * 2^zoom_q
+					offset_d = {4'b0001, 27{1'b0}};				// 001 * 2^zoom_q
+				end
 				
-			end
+			WAIT_FOR_PRESS:
+				begin
+					centre_re_d = centre_re_q;
+					centre_im_d = centre_im_q;
+					zoom_d = zoom_q;
+					n_max_d = n_max_q;
+					log_n_max_d = log_n_max_q;
+					n_col_d = n_col_q;
+					displacement_d = displacement_q;
+					offset_d = offset_q;
+				end
+				
+			WAIT_FOR_RELEASE:
+				begin
+					// Considerazione dello zoom
+					if (sw_zoom_synch[1] != sw_zoom_synch[0])
+						begin
+							if (sw_zoom_synch[1])	// SW5, ingrandimento
+								begin
+									if (zoom_q < 27)	// 27 è il massimo numero di x2 dello zoom
+										zoom_d = zoom_q + 1;
+										displacement_d = displacement_q << 1;
+										offset_d = offset_q << 1;
+								end
+							else							// SW4, rimpicciolimento
+								begin
+									if (zoom_q > 0)
+										zoom_d = zoom_q - 1;
+										displacement_d = displacement_q >> 1;
+										offset_d = offset_q >> 1;
+								end
+						end
+				
+					// Considerazione dell'ordinata del centro
+					if (sw_zoom_synch[3] != sw_zoom_synch[2])
+						case (1)
+							sw_zoom_synch[3] & 
+							
+				
+				
+					// Considerazione dell'ascissa del centro
+				
+					// Considerazione del massimo numero di iterazioni
+				
+					// Considerazione del numero di ripetizioni della gamma dei colori
+				end
+				
 	end
 	
 	assign centre_re = centre_re_q;
