@@ -83,24 +83,27 @@ reg [3:0]	n_col_q;
 // Vettore contentente (11 >> zoom_d) per valutare la fattibilità di uno spostamento
 // del centro dell'immagine (le coordinate risultanti non devono uscire da [-2,2]):
 // basta sommare/sottrarre displacement_d alle coordinate.
-reg signed [30:0]	displacement_d;	// C2, nel formato [4.27]
-reg signed [30:0]	displacement_q;
-reg signed [30:0]	offset_d;			// C2, [4.27]; entità dello spostamento
-reg signed [30:0] offset_q;
-// C2, [4.27]; i 29 bit più significativi di centre_re_q con due bit di estensione in testa
-reg signed [30:0]	centre_re_cut;
-// C2, [4.27]; i 29 bit più significativi di centre_im_q con due bit di estensione in testa
-reg signed [30:0]	centre_im_cut;
+reg signed [29:0]	displacement_d;	// C2, nel formato [3.27]
+reg signed [29:0]	displacement_q;
+reg signed [28:0]	offset_d;			// C2, [2.27]; entità dello spostamento
+reg signed [28:0] offset_q;
+// C2, [3.27]; i 29 bit più significativi di centre_re_q con un bit di estensione in testa
+reg signed [29:0]	centre_re_cut;
+// C2, [3.27]; i 29 bit più significativi di centre_im_q con un bit di estensione in testa
+reg signed [29:0]	centre_im_cut;
 
-reg signed [30:0]	sum_displ_im;		// C2, [4.27]; risultato della somma di verifica per la parte immaginaria
-reg signed [30:0]	add_displ_im;		// C2, [4.27]; addendo per la somma di verifica per la parte immaginaria
+reg signed [29:0]	sum_displ_im;		// C2, [3.27]; risultato della somma di verifica per la parte immaginaria
+reg signed [29:0]	add_displ_im;		// C2, [3.27]; addendo per la somma di verifica per la parte immaginaria
 reg signed [35:0]	sum_offs_im;		// C2, [2.34]; risultato per l'aggiornamento della parte immaginaria
 reg signed [35:0]	add_offs_im;		// C2, [2.34]; addendo per l'aggiornamento della parte immaginaria
 
-reg signed [30:0] sum_displ_re;		// C2, [4.27]; risultato della somma di verifica per la parte reale
-reg signed [30:0]	add_displ_re;		// C2, [4.27]; addendo per la somma di verifica per la parte reale
+reg signed [29:0] sum_displ_re;		// C2, [3.27]; risultato della somma di verifica per la parte reale
+reg signed [29:0]	add_displ_re;		// C2, [3.27]; addendo per la somma di verifica per la parte reale
 reg signed [35:0]	sum_offs_re;		// C2, [2.34];	risultato per l'aggiornamento della parte reale
 reg signed [35:0]	add_offs_re;		// C2, [2.34]; addendo per l'aggiornamento della parte reale
+
+reg overflow_im;			// Indice dell'essere della somma di verifica dell'ordinata >= 2 o < -2
+reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >= 2 o < -2
 
 	// Sincronizzatori dei dati acquisiti attraverso gli interruttori e il pulsante
 	always @ (posedge clk, posedge rst)		
@@ -153,12 +156,14 @@ reg signed [35:0]	add_offs_re;		// C2, [2.34]; addendo per l'aggiornamento della
 	
 	// Rete combinatoria d'uscita della rete
 	// La macchina è definita secondo il modello di Mealy sincrono.
-	assign centre_re_cut = {2{centre_re_q[35]}, centre_re_q[35:7]};
-	assign centre_im_cut = {2{centre_im_q[35]}, centre_im_q[35:7]};
+	assign centre_re_cut = {centre_re_q[35], centre_re_q[35:7]};
+	assign centre_im_cut = {centre_im_q[35], centre_im_q[35:7]};
 	assign sum_displ_im = centre_im_cut + add_displ_im;
 	assign sum_offs_im = centre_im_q + add_offs_im;
 	assign sum_displ_re = centre_re_cut + add_displ_re;
 	assign sum_offs_re = centre_re_q + add_offs_re;
+	assign overflow_im = (offset_d[27] == 1'b1) | (sum_displ_im[29] == centre_im_cut[29]);
+	assign overflow_re = (offset_d[27] == 1'b1) | (sum_displ_re[29] == centre_re_cut[29]);
 	
 	always @ (*) begin
 		// Pre-assegnamento dei segnali d'uscita
@@ -174,35 +179,35 @@ reg signed [35:0]	add_offs_re;		// C2, [2.34]; addendo per l'aggiornamento della
 		case ({sw_pos_synch[9], sw_pos_synch[8]})
 			00, 11:
 				begin
-					add_displ_im = 31{1'b0};
+					add_displ_im = 30{1'b0};
 					add_offs_im = 36{1'b0};
 				end
 			01:			// Spostamento in basso
 				begin
-					add_displ_im = -displ_d;
-					add_offs_im = -{offs_d[28:0], 7{1'b0}};
+					add_displ_im = -displacement_d;
+					add_offs_im = -{offset_d, 7{1'b0}};
 				end
 			10:			// Spostamento in alto
 				begin
-					add_displ_im = displ_d;
-					add_offs_im = {offs_d[28:0], 7{1'b0}};
+					add_displ_im = displacement_d;
+					add_offs_im = {offset_d, 7{1'b0}};
 				end
 		
 		case ({sw_pos_synch[7], sw_pos_synch[6]})
 			00, 11:
 				begin
-					add_displ_re = 31{1'b0};
+					add_displ_re = 30{1'b0};
 					add_offs_re = 36{1'b0};
 				end
 			01:			// Spostamento a sinistra
 				begin
-					add_displ_re = -displ_d;
-					add_offs_re = -{offs_d[28:0], 7{1'b0}};
+					add_displ_re = -displacement_d;
+					add_offs_re = -{offset_d, 7{1'b0}};
 				end
 			10:			// Spostamento a destra
 				begin
-					add_displ_re = displ_d;
-					add_offs_re = {offs_d[28:0], 7{1'b0}};
+					add_displ_re = displacement_d;
+					add_offs_re = {offset_d, 7{1'b0}};
 				end
 		
 		// Calcolo dei segnali d'uscita rispetto allo stato e a quelli d'ingresso
@@ -215,8 +220,8 @@ reg signed [35:0]	add_offs_re;		// C2, [2.34]; addendo per l'aggiornamento della
 					n_max_d = {8{1'b0}, 8{1'b1}};					// 2^8 - 1
 					log_n_max_d = 4'b0111;							// log2(n_max_d + 1) - 1
 					n_col_d = 4'b0011;								// log2(floor((n_max_d - 1) / 31))
-					displacement_d = {4'b0011, 27{1'b0}};		// 0011 * 2^zoom_d, [4.27]
-					offset_d = {4'b0001, 27{1'b0}};				// 0001 * 2^zoom_d, [4.27]
+					displacement_d = {3'b011, 27{1'b0}};		// 011 * 2^zoom_d, [3.27]
+					offset_d = {2'b01, 27{1'b0}};					// 01 * 2^zoom_d, [2.27]
 				end
 				
 			WAIT_FOR_PRESS:
@@ -255,47 +260,49 @@ reg signed [35:0]	add_offs_re;		// C2, [2.34]; addendo per l'aggiornamento della
 							end
 				
 					// Considerazione dell'ordinata del centro
-					case ({sw_pos_synch[9], sw_pos_synch[8]})
+					case ({sw_pos_synch[9], sw_pos_synch[8]})		// Primi due multiplexer
 						00, 11:
 							begin
-								add_displ_im = 31{1'b0};
+								add_displ_im = 30{1'b0};
 								add_offs_im = 36{1'b0};
 							end
 						01:			// Spostamento in basso
 							begin
-								add_displ_im = -displ_d;
-								add_offs_im = -{offs_d[28:0], 7{1'b0}};
+								add_displ_im = -displacement_d;
+								add_offs_im = -{offset_d, 7{1'b0}};
 							end
 						10:			// Spostamento in alto
 							begin
-								add_displ_im = displ_d;
-								add_offs_im = {offs_d[28:0], 7{1'b0}};
+								add_displ_im = displacement_d;
+								add_offs_im = {offset_d, 7{1'b0}};
 							end
 					
-					case ({sum_displ_im[30], sw_pos_synch[9]})
-						00:
-						01:
-						10:
-						11:
-						centre_im_d = sum_offs_im;
+					case ({overflow_im, sw_pos_synch[9]})			// Terzo multiplexer
+						00, 01:		// Assenza di overflow
+							centre_im_d = sum_offs_im;
+						10:			// Spostamento in basso
+							centre_im_d = {1'b1, add_offs_im[35:1]};
+						11:			// Spostamento in alto
+							centre_im_d = {add_offs_im[34:0], 1'b0};
+							
 						
 					
 					// Considerazione dell'ascissa del centro
 					case ({sw_pos_synch[7], sw_pos_synch[6]})
 						00, 11:
 							begin
-								add_displ_re = 31{1'b0};
+								add_displ_re = 30{1'b0};
 								add_offs_re = 36{1'b0};
 							end
 						01:			// Spostamento a sinistra
 							begin
-								add_displ_re = -displ_d;
-								add_offs_re = -{offs_d[28:0], 7{1'b0}};
+								add_displ_re = -displacement_d;
+								add_offs_re = -{offset_d, 7{1'b0}};
 							end
 						10:			// Spostamento a destra
 							begin
-								add_displ_re = displ_d;
-								add_offs_re = {offs_d[28:0], 7{1'b0}};
+								add_displ_re = displacement_d;
+								add_offs_re = {offset_d, 7{1'b0}};
 							end
 				
 					centre_re_d = sum_offs_re;
