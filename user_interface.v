@@ -15,39 +15,42 @@
 * - SW9-SW6 -> spostamento del centro della sezione rappresentata rispettivamente in
 *		alto, in basso, a destra e a sinistra di un quarto dell'estensione del video
 *		nella corrispondente direzione,
-* - SW5-SW4 -> ingrandimento o rimpicciolimento, rispettivamente, di un fattore 2
+* - SW5-SW4 -> rispettivamente, ingrandimento o rimpicciolimento di un fattore 2
 *		della scala usata per la rappresentazione,
-* - SW3-SW2 -> aumento o diminuzione, rispettivamente, di un fattore 2 del massimo
+* - SW3-SW2 -> rispettivamente, aumento o diminuzione di un fattore 2 del massimo
 *		numero di punti della successione di Mandelbrot calcolabili per ciascun pixel,
 * - SW1-SW0 -> duplicazione o dimezzamento del numero di volte per cui la gamma dei
 * 		colori usata viene replicata nell'insieme dei possibili indici a cui le succes-
 *		sioni dei pixel raggiungono il valore di soglia prefissato, cioè 2;
+*	gli interruttori, quando alzati, danno un valore logico 1.
 * 
-* per il pulsante, invece, si ha quanto segue:
+* Per il pulsante, invece, si ha quanto segue:
 * - KEY0 -> applicazione delle impostazioni specificate attraverso gli interruttori;
-*		il pulsante, quando premuto, dà un valore di 0 logico.
+*		il pulsante, quando premuto, dà un valore logico 0.
+*
+* La macchina è definita secondo il modello di Mealy sincrono.
 */
 
 module	user_interface(clk, rst, sw_pos, sw_zoom, sw_n_max, sw_col, key0,
-								x_centre, y_centre, zoom, n_max, log_n_max, n_col);
+								centre_re, centre_im, zoom, n_max, log_n_max, n_col);
 								
 input	wire	clk, rst;					// Reset attivo basso e asincrono
 input wire [3:0]	sw_pos;				// Traslazione del centro della schermata
-input wire [1:0]	sw_zoom;				// Ingrandimento e rimpicciolimento
+input wire [1:0]	sw_zoom;				// Ingrandimento o rimpicciolimento
 input wire [1:0]	sw_n_max;			// Raddoppiamento o dimezzamento numero iterazioni
-input wire [1:0]	sw_col;				// Raddoppiamento o dimezzamento ripetizioni colori
+input wire [1:0]	sw_col;				// Raddoppiamento o dimezzamento numero ripetizione colori
 input	wire	key0;							// Applicazione delle impostazioni
 	
 output reg signed [35:0]	centre_re;			// Parte reale del centro corrente
 output reg signed [35:0]	centre_im;			// Parte immaginaria del centro coorente
 output reg [4:0] 	zoom;								// log2 dell'ingrandimento corrente (fino a 2^27)
 output reg [15:0] n_max;							// Numero massimo corrente delle iterazioni
-output reg [3:0]	log_n_max;						// log2-1 del numero massimo corrente delle iterazioni
+output reg [3:0]	log_n_max;						// log2(n_max + 1) - 1
 output reg [3:0] 	n_col;							// log2 del numero ripetizioni della gamma cromatica (fino a 2^11)
 
 // Segnali dei sincronizzatori dei dati d'ingresso al sistema
 // I segnali "int" sono in uscita dal primo registro sincronizzatore, quelli
-// "synch" dal secondo, e sono utilizzabili dalla rete.
+// "synch" dal secondo, e sono quelli utilizzabili dalla rete.
 reg [3:0]	sw_pos_int;
 reg [1:0]	sw_zoom_int;
 reg [1:0]	sw_n_max_int;
@@ -60,9 +63,11 @@ reg [1:0]	sw_col_synch;
 reg	key0_synch;
 
 // Stati della macchina a stati finiti
-parameter [2:0]	RESET = 2'b000;
-parameter [2:0]	WAIT_FOR_PRESS = 2'b011;
-parameter [2:0]	WAIT_FOR_RELEASE = 2'b101;
+parameter [2:0]	RESET = 3'b000;
+// Attesa della pressione del pulsante
+parameter [2:0]	WAIT_FOR_PRESS = 3'b011;
+// Attesa del rilascio del pulsante e applicazione delle impostazioni richieste
+parameter [2:0]	WAIT_FOR_RELEASE = 3'b101;
 reg [2:0]	curr_st;			// Stato corrente
 reg [2:0]	next_st;			// Stato aggiornato
 
@@ -81,24 +86,31 @@ reg [3:0]	n_col_d;
 reg [3:0]	n_col_q;
 
 // Vettore contentente (11 >> zoom_d) per valutare la fattibilità di uno spostamento
-// del centro dell'immagine (le coordinate risultanti non devono uscire da [-2,2]):
+// del centro dell'immagine (le coordinate risultanti non devono uscire da [-2,2)):
 // basta sommare/sottrarre displacement_d alle coordinate.
-reg signed [29:0]	displacement_d;	// C2, nel formato [3.27]
-reg signed [29:0]	displacement_q;
-reg signed [28:0]	offset_d;			// C2, [2.27]; entità dello spostamento
+// Di fatto, il numero è non negativo e nel formato [2.27]; per consentire il suo uso
+// nelle operazioni matematiche in Verilog, lo tratto in C2 [2.27], sapendo che il bit
+// che dà informazioni sul segno è matematicamente utile quando il numero è minore di 2,
+// mentre è inutile se esso è 3.
+reg signed [28:0]	displacement_d;	// C2 [2.27]
+reg signed [28:0]	displacement_q;
+// Vettore contenente (01 >> zoom_d) e corrispondente all'entità dello spostamento che,
+// eventualmente, una coordinata del centro deve subire
+reg signed [28:0]	offset_d;			// C2 [2.27]
 reg signed [28:0] offset_q;
-// C2, [3.27]; i 29 bit più significativi di centre_re_q con un bit di estensione in testa
-reg signed [29:0]	centre_re_cut;
-// C2, [3.27]; i 29 bit più significativi di centre_im_q con un bit di estensione in testa
-reg signed [29:0]	centre_im_cut;
+// C2, [2.27]; i 29 bit più significativi di centre_re_q (non servono bit di estensione
+// per la somma)
+reg signed [28:0]	centre_re_cut;
+// C2, [2.27]; i 29 bit più significativi di centre_im_q (identico a sopra)
+reg signed [28:0]	centre_im_cut;
 
-reg signed [29:0]	sum_displ_im;		// C2, [3.27]; risultato della somma di verifica per la parte immaginaria
-reg signed [29:0]	add_displ_im;		// C2, [3.27]; addendo per la somma di verifica per la parte immaginaria
+reg signed [28:0]	sum_displ_im;		// C2, [2.27]; risultato della somma di verifica per la parte immaginaria
+reg signed [28:0]	add_displ_im;		// C2, [2.27]; addendo per la somma di verifica per la parte immaginaria
 reg signed [35:0]	sum_offs_im;		// C2, [2.34]; risultato per l'aggiornamento della parte immaginaria
 reg signed [35:0]	add_offs_im;		// C2, [2.34]; addendo per l'aggiornamento della parte immaginaria
 
-reg signed [29:0] sum_displ_re;		// C2, [3.27]; risultato della somma di verifica per la parte reale
-reg signed [29:0]	add_displ_re;		// C2, [3.27]; addendo per la somma di verifica per la parte reale
+reg signed [28:0] sum_displ_re;		// C2, [2.27]; risultato della somma di verifica per la parte reale
+reg signed [28:0]	add_displ_re;		// C2, [2.27]; addendo per la somma di verifica per la parte reale
 reg signed [35:0]	sum_offs_re;		// C2, [2.34];	risultato per l'aggiornamento della parte reale
 reg signed [35:0]	add_offs_re;		// C2, [2.34]; addendo per l'aggiornamento della parte reale
 
@@ -135,11 +147,11 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 			end
 	
 	// Calcolo dello stato aggiornato della macchina
-	always @ (key0_synch) begin		
+	always @ (key0_synch, curr_st) begin		
 		case (curr_st)
 			RESET:
 				next_st = WAIT_FOR_PRESS;
-			WAIT_FOR_PRESS:
+			WAIT_FOR_PRESS:		// Pulsante attivo basso
 				next_st = (key0_synch == 1'b0) ? WAIT_FOR_RELEASE : curr_st;
 			WAIT_FOR_RELEASE:
 				next_st = (key0_synch == 1'b1) ? WAIT_FOR_PRESS : curr_st;
@@ -155,20 +167,19 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 			curr_st <= next_st;
 	
 	// Rete combinatoria d'uscita della rete
-	// La macchina è definita secondo il modello di Mealy sincrono.
-	assign centre_re_cut = {centre_re_q[35], centre_re_q[35:7]};
-	assign centre_im_cut = {centre_im_q[35], centre_im_q[35:7]};
+	assign centre_re_cut = centre_re_q[35:7];
+	assign centre_im_cut = centre_im_q[35:7];
 	assign sum_displ_im = centre_im_cut + add_displ_im;
 	assign sum_offs_im = centre_im_q + add_offs_im;
 	assign sum_displ_re = centre_re_cut + add_displ_re;
 	assign sum_offs_re = centre_re_q + add_offs_re;
-	assign overflow_im = (offset_d[27] == 1'b1) | (sum_displ_im[29] == centre_im_cut[29]);
-	assign overflow_re = (offset_d[27] == 1'b1) | (sum_displ_re[29] == centre_re_cut[29]);
+	// C'è overflow se zoom_d = 0 (offset_d = 1) oppure se il risultato della somma ha 
+	// segno diverso dalla coordinata addenda
+	assign overflow_im = (offset_d[27] == 1'b1) | (sum_displ_im[28] == centre_im_cut[28]);
+	assign overflow_re = (offset_d[27] == 1'b1) | (sum_displ_re[28] == centre_re_cut[28]);
 	
 	always @ (*) begin
 		// Pre-assegnamento dei segnali d'uscita
-		// centre_re_d = centre_re_q;
-		// centre_im_d = centre_im_q;
 		zoom_d = zoom_q;
 		n_max_d = n_max_q;
 		log_n_max_d = log_n_max_q;
@@ -176,16 +187,16 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 		displacement_d = displacement_q;
 		offset_d = offset_q;
 		
-		case ({sw_pos_synch[9], sw_pos_synch[8]})
-			00, 11:
+		case ({sw_pos_synch[3], sw_pos_synch[2]})
+			00, 11:		// Switch in uguale stato
 				begin
-					add_displ_im = 30{1'b0};
+					add_displ_im = 29{1'b0};
 					add_offs_im = 36{1'b0};
 				end
 			01:			// Spostamento in basso
 				begin
 					add_displ_im = -displacement_d;
-					add_offs_im = -{offset_d, 7{1'b0}};
+					add_offs_im = {-offset_d, 7{1'b0}};
 				end
 			10:			// Spostamento in alto
 				begin
@@ -193,16 +204,16 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 					add_offs_im = {offset_d, 7{1'b0}};
 				end
 		
-		case ({sw_pos_synch[7], sw_pos_synch[6]})
-			00, 11:
+		case ({sw_pos_synch[1], sw_pos_synch[0]})
+			00, 11:		// Switch nello stesso stato
 				begin
-					add_displ_re = 30{1'b0};
+					add_displ_re = 29{1'b0};
 					add_offs_re = 36{1'b0};
 				end
 			01:			// Spostamento a sinistra
 				begin
 					add_displ_re = -displacement_d;
-					add_offs_re = -{offset_d, 7{1'b0}};
+					add_offs_re = {-offset_d, 7{1'b0}};
 				end
 			10:			// Spostamento a destra
 				begin
@@ -220,7 +231,7 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 					n_max_d = {8{1'b0}, 8{1'b1}};					// 2^8 - 1
 					log_n_max_d = 4'b0111;							// log2(n_max_d + 1) - 1
 					n_col_d = 4'b0011;								// log2(floor((n_max_d - 1) / 31))
-					displacement_d = {3'b011, 27{1'b0}};		// 011 * 2^zoom_d, [3.27]
+					displacement_d = {2'b11, 27{1'b0}};			// 11 * 2^zoom_d, [2.27]
 					offset_d = {2'b01, 27{1'b0}};					// 01 * 2^zoom_d, [2.27]
 				end
 				
@@ -239,7 +250,8 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 			WAIT_FOR_RELEASE:
 				begin
 					// Considerazione dello zoom
-					case ({sw_zoom_synch[5], sw_zoom_synch[4], offset_d[27], offset_d[0]})		// Switch alzati, offset max e offset min
+					// Switch alzati, offset max e offset min
+					case ({sw_zoom_synch[1], sw_zoom_synch[0], offset_d[27], offset_d[0]})
 						0100, 0101:				// Rimpicciolimento di un fattore 2 (offset < offset max)
 							begin
 								zoom_d = zoom_q - 1;
@@ -249,7 +261,7 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 						1000, 1010:				// Ingrandimento di un fattore 2 (offset > offset min)
 							begin
 								zoom_d = zoom_q + 1;
-								displacement_d = displacement_q >> 1;
+								displacement_d = displacement_q >> 1;		// Traslazione logica (numero unsigned [2.27]
 								offset_d = offset_q >> 1;
 							end
 						default:					// Sia interruttori in uguale stato sia cambio di scala impossibile
@@ -260,16 +272,16 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 							end
 				
 					// Considerazione dell'ordinata del centro
-					case ({sw_pos_synch[9], sw_pos_synch[8]})		// Primi due multiplexer
+					case ({sw_pos_synch[3], sw_pos_synch[2]})		// Primi due multiplexer
 						00, 11:
 							begin
-								add_displ_im = 30{1'b0};
+								add_displ_im = 29{1'b0};
 								add_offs_im = 36{1'b0};
 							end
 						01:			// Spostamento in basso
 							begin
 								add_displ_im = -displacement_d;
-								add_offs_im = -{offset_d, 7{1'b0}};
+								add_offs_im = {-offset_d, 7{1'b0}};
 							end
 						10:			// Spostamento in alto
 							begin
@@ -277,37 +289,51 @@ reg overflow_re;			// Indice dell'essere della somma di verifica dell'ascissa >=
 								add_offs_im = {offset_d, 7{1'b0}};
 							end
 					
-					case ({overflow_im, sw_pos_synch[9]})			// Terzo multiplexer
+					case ({overflow_im, sw_pos_synch[3]})			// Terzo multiplexer
 						00, 01:		// Assenza di overflow
 							centre_im_d = sum_offs_im;
-						10:			// Spostamento in basso
-							centre_im_d = {1'b1, add_offs_im[35:1]};
-						11:			// Spostamento in alto
-							centre_im_d = {add_offs_im[34:0], 1'b0};
+						10:			// Spostamento in basso; -(offset_d << 1)
+							centre_im_d = {(-add_offs_im[35:7])[27:0], 8'b0000_0000};
+						11:			// Spostamento in alto; (offset_d << 1)
+							centre_im_d = {add_offs_im[35:8], 8'b0000_0000};
 							
-						
-					
+
 					// Considerazione dell'ascissa del centro
-					case ({sw_pos_synch[7], sw_pos_synch[6]})
-						00, 11:
+					case ({sw_pos_synch[1], sw_pos_synch[0]})		// Primi due multiplexer
+						00, 11:		// Interruttori nello stesso stato
 							begin
-								add_displ_re = 30{1'b0};
+								add_displ_re = 29{1'b0};
 								add_offs_re = 36{1'b0};
 							end
 						01:			// Spostamento a sinistra
 							begin
 								add_displ_re = -displacement_d;
-								add_offs_re = -{offset_d, 7{1'b0}};
+								add_offs_re = {-offset_d, 7{1'b0}};
 							end
 						10:			// Spostamento a destra
 							begin
 								add_displ_re = displacement_d;
 								add_offs_re = {offset_d, 7{1'b0}};
 							end
-				
-					centre_re_d = sum_offs_re;
+					
+					case ({overflow_re, sw_pos_synch[1]})		// Terzo multiplexer
+						00, 01:	// Overflow
+							centre_re_d = sum_offs_re;
+						10:		// Spostamento a sinistra; -(offset_d << 1)
+							centre_re_d = {(-add_offs_re[35:7])[27:0], 8'b0000_0000};
+						11:		// Spostamento a destra; (offset_d << 1)
+							centre_re_d = {add_offs_re[35:8], 8'b0000_0000};
+
 
 					// Considerazione del massimo numero di iterazioni
+					case ({sw_n_max_synch[1], sw_n_max_synch[0], 
+						log_n_max_q[3] & log_n_max_q[2] & log_n_max_q[1] & log_n_max_q[0],
+						log_n_max_q[3] | log_n_max_q[2] | log_n_max_q[1] | log_n_max_q[0]})
+						0100:		// Dimezzamento del valore
+							begin
+								n_
+							end
+						10:		// Raddoppiamento del valore
 				
 					// Considerazione del numero di ripetizioni della gamma dei colori
 				end
