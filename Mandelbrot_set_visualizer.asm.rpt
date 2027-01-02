@@ -1,5 +1,5 @@
 Assembler report for Mandelbrot_set_visualizer
-Sun Dec 27 01:23:15 2026
+Sat Jan  2 22:15:24 2027
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -10,7 +10,7 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
   2. Assembler Summary
   3. Assembler Settings
   4. Assembler Generated Files
-  5. Assembler Device Options: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/Mandelbrot_set_visualizer.sof
+  5. Assembler Device Options: C:/Users/Michele Agosti/Desktop/Progetto-FPGA-Mandelbrot/Mandelbrot_set_visualizer.sof
   6. Assembler Messages
 
 
@@ -38,9 +38,9 @@ on the Quartus Prime software download page.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Sun Dec 27 01:23:15 2026 ;
+; Assembler Status      ; Successful - Sat Jan  2 22:15:24 2027 ;
 ; Revision Name         ; Mandelbrot_set_visualizer             ;
-; Top-level Entity Name ; mandelbrot_pipeline_2                 ;
+; Top-level Entity Name ; user_interface                        ;
 ; Family                ; MAX 10                                ;
 ; Device                ; 10M50DAF484C7G                        ;
 +-----------------------+---------------------------------------+
@@ -53,23 +53,23 @@ on the Quartus Prime software download page.
 +--------+---------+---------------+
 
 
-+---------------------------------------------------------------------------------------------------------------+
-; Assembler Generated Files                                                                                     ;
-+---------------------------------------------------------------------------------------------------------------+
-; File Name                                                                                                     ;
-+---------------------------------------------------------------------------------------------------------------+
-; C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/Mandelbrot_set_visualizer.sof ;
-+---------------------------------------------------------------------------------------------------------------+
++----------------------------------------------------------------------------------------+
+; Assembler Generated Files                                                              ;
++----------------------------------------------------------------------------------------+
+; File Name                                                                              ;
++----------------------------------------------------------------------------------------+
+; C:/Users/Michele Agosti/Desktop/Progetto-FPGA-Mandelbrot/Mandelbrot_set_visualizer.sof ;
++----------------------------------------------------------------------------------------+
 
 
-+-----------------------------------------------------------------------------------------------------------------------------------------+
-; Assembler Device Options: C:/Users/Alessandro/Documents/Verilog progetto Saletti/Progetto-FPGA-Mandelbrot/Mandelbrot_set_visualizer.sof ;
-+----------------+------------------------------------------------------------------------------------------------------------------------+
-; Option         ; Setting                                                                                                                ;
-+----------------+------------------------------------------------------------------------------------------------------------------------+
-; JTAG usercode  ; 0x002F9788                                                                                                             ;
-; Checksum       ; 0x002F9788                                                                                                             ;
-+----------------+------------------------------------------------------------------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------+
+; Assembler Device Options: C:/Users/Michele Agosti/Desktop/Progetto-FPGA-Mandelbrot/Mandelbrot_set_visualizer.sof ;
++----------------+-------------------------------------------------------------------------------------------------+
+; Option         ; Setting                                                                                         ;
++----------------+-------------------------------------------------------------------------------------------------+
+; JTAG usercode  ; 0x003135E3                                                                                      ;
+; Checksum       ; 0x003135E3                                                                                      ;
++----------------+-------------------------------------------------------------------------------------------------+
 
 
 +--------------------+
@@ -78,15 +78,15 @@ on the Quartus Prime software download page.
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
     Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Sun Dec 27 01:23:12 2026
+    Info: Processing started: Sat Jan  2 22:15:18 2027
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off Mandelbrot_set_visualizer -c Mandelbrot_set_visualizer
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (115031): Writing out detailed assembly data for power analysis
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
-    Info: Peak virtual memory: 4746 megabytes
-    Info: Processing ended: Sun Dec 27 01:23:15 2026
-    Info: Elapsed time: 00:00:03
-    Info: Total CPU time (on all processors): 00:00:03
+    Info: Peak virtual memory: 13289 megabytes
+    Info: Processing ended: Sat Jan  2 22:15:24 2027
+    Info: Elapsed time: 00:00:06
+    Info: Total CPU time (on all processors): 00:00:06
 
 

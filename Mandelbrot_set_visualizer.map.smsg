@@ -1,0 +1,3 @@
+Warning (10268): Verilog HDL information at user_interface.v(122): always construct contains both blocking and non-blocking assignments File: C:/Users/Michele Agosti/Desktop/Progetto-FPGA-Mandelbrot/user_interface.v Line: 122
+Warning (10268): Verilog HDL information at user_interface.v(165): always construct contains both blocking and non-blocking assignments File: C:/Users/Michele Agosti/Desktop/Progetto-FPGA-Mandelbrot/user_interface.v Line: 165
+Warning (10268): Verilog HDL information at user_interface.v(376): always construct contains both blocking and non-blocking assignments File: C:/Users/Michele Agosti/Desktop/Progetto-FPGA-Mandelbrot/user_interface.v Line: 376

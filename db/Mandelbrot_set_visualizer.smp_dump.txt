@@ -1,0 +1,6 @@
+
+State Machine - |user_interface|curr_st
+Name curr_st.WAIT_FOR_RELEASE curr_st.WAIT_FOR_PRESS curr_st.RESET 
+curr_st.RESET 0 0 0 
+curr_st.WAIT_FOR_PRESS 0 1 1 
+curr_st.WAIT_FOR_RELEASE 1 0 1 
